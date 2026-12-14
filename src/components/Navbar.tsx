@@ -161,8 +161,8 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-3 h-16 md:h-20">
           <Link href="/" className="flex items-center gap-0 group shrink-0">
             <img src="/images/logo/tanzibaba.svg" alt="T" className="w-[30px] h-[30px] md:w-[36px] md:h-[36px] group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-xl md:text-2xl tracking-tight">
@@ -171,21 +171,21 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden 2xl:flex items-center gap-3 xl:gap-4 whitespace-nowrap">
             {navItems.map(item => (
               <NavItem key={item.label} item={item} />
             ))}
           </div>
 
-          <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-2 md:gap-3 shrink-0">
             {/* Phone number visible on all screens */}
-            <a href="tel:+255716002790" className="flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors shrink-0">
+            <a href="tel:+255716002790" aria-label="Call +255 716 002 790" className="flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors shrink-0">
               <Phone className="w-4 h-4 shrink-0" />
               <span className="whitespace-nowrap hidden sm:inline">+255 716 002 790</span>
-              <span className="whitespace-nowrap sm:hidden">+255 716 002 790</span>
+              <span className="whitespace-nowrap hidden min-[380px]:inline sm:hidden">+255 716 002 790</span>
             </a>
 
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-3 shrink-0 whitespace-nowrap">
               {user ? (
                 <>
                   <Link href={user.role === 'ADMIN' ? '/admin' : user.role === 'SUPPLIER' ? '/supplier' : '/dashboard'} className="btn-primary text-sm py-2.5 px-5">
@@ -198,7 +198,7 @@ export default function Navbar() {
               )}
             </div>
 
-            <button className="lg:hidden p-2 transition-colors text-gray-900 ml-1" onClick={() => setOpen(!open)} aria-label="Toggle navigation menu">
+            <button className="2xl:hidden p-2 shrink-0 transition-colors text-gray-900 ml-1" onClick={() => setOpen(!open)} aria-label="Toggle navigation menu" aria-expanded={open}>
               {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
@@ -206,7 +206,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-white border-t border-gray-100 shadow-lg px-4 pb-5 max-h-[80vh] overflow-y-auto">
+        <div className="2xl:hidden bg-white border-t border-gray-100 shadow-lg px-4 pb-5 max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col gap-1 pt-3">
             {/* Mobile phone number - always visible in menu */}
             <a href="tel:+255716002790" className="flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 py-3 border-b border-gray-50">

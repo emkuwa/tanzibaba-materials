@@ -272,6 +272,15 @@ export default function GetQuotePage() {
       }
       const res = await api.quotes.request(body);
       setQuote(res);
+      // A server-returned quote ID is stronger evidence than a button click.
+      if (res.quote?.id) {
+        try {
+          (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'quote_created', {
+            event_category: 'conversion',
+            event_label: 'get_quote'
+          });
+        } catch { /* Analytics must not interrupt a successful request. */ }
+      }
       if (accept && res.quote?.id) {
         await api.quotes.accept(res.quote.id);
         const updated = await api.quotes.getById(res.quote.id);

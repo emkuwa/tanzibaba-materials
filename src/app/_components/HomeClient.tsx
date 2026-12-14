@@ -38,9 +38,9 @@ const servicesList = [
   { title: 'Aggregates', desc: 'Quality crushed stone, gravel, sand and road base materials.', image: '/images/new/aggregates.webp', href: '/aggregates-supplier-dar-es-salaam' },
   { title: 'Equipment Hire', desc: 'Excavators, bulldozers, cranes and heavy machinery for hire.', image: '/images/equipment/excavator-hire-tanzania.webp', href: '/equipment' },
   { title: 'Truck Hire', desc: 'Dump trucks, lowbed trailers and transport for your materials.', image: '/images/equipment/dump-truck-hire-tanzania.webp', href: '/equipment' },
-  { title: 'Project Procurement', desc: 'End-to-end material procurement for construction projects.', image: '/images/new/commercial-building.webp', href: '/services/ready-mix-concrete-dar-es-salaam' },
-  { title: 'Logistics', desc: 'Reliable delivery and supply chain for construction sites.', image: '/images/new/crusher-plant.webp', href: '/services/ready-mix-concrete-dar-es-salaam' },
-  { title: 'Bulk Supply', desc: 'Volume pricing and scheduled delivery for large projects.', image: '/images/new/solid-blocks.webp', href: '/services/ready-mix-concrete-dar-es-salaam' },
+  { title: 'Project Procurement', desc: 'End-to-end material procurement for construction projects.', image: '/images/new/commercial-building.webp', href: '/contact' },
+  { title: 'Logistics', desc: 'Reliable delivery and supply chain for construction sites.', image: '/images/new/crusher-plant.webp', href: '/contact' },
+  { title: 'Bulk Supply', desc: 'Volume pricing and scheduled delivery for large projects.', image: '/images/new/solid-blocks.webp', href: '/get-quote' },
 ];
 
 const industries = [
@@ -74,6 +74,7 @@ const locationOptions = [
 
 export default function HomeClient() {
   const [showQuote, setShowQuote] = useState(false);
+  const [quoteError, setQuoteError] = useState('');
   const [form, setForm] = useState({ product: '', location: '', quantity: '', phone: '' });
   const [search, setSearch] = useState('');
 
@@ -84,10 +85,23 @@ export default function HomeClient() {
   }, [search]);
 
   const handleQuickQuote = () => {
-    const msg = `Hi Tanzibaba!%0A%0AI need a price estimate:%0A%0AProduct: ${form.product || 'Not specified'}%0ALocation: ${form.location || 'Not specified'}%0AQuantity: ${form.quantity || 'Not specified'}%0APhone: ${form.phone || 'Not specified'}`;
-    window.open(`https://wa.me/255716002790?text=${msg}`, '_blank');
-    setShowQuote(false);
-    setForm({ product: '', location: '', quantity: '', phone: '' });
+    const product = form.product.trim();
+    const location = form.location.trim();
+    const quantity = form.quantity.trim();
+    const phone = form.phone.trim();
+    if (!product || !location || !quantity) {
+      setQuoteError('Select a product and location, then enter a quantity (or Not sure).');
+      return;
+    }
+    if (phone && (!/^\+?[\d\s()-]+$/.test(phone) || phone.replace(/\D/g, '').length < 7 || phone.replace(/\D/g, '').length > 15)) {
+      setQuoteError('Enter a valid phone number, or leave it blank.');
+      return;
+    }
+    setQuoteError('');
+    const msg = ['Hi Tanzibaba! I need a price estimate:', 'Product: ' + product, 'Location: ' + location, 'Quantity: ' + quantity, ...(phone ? ['Phone: ' + phone] : [])].join('\n');
+    const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+    analytics.gtag?.('event', 'whatsapp_click', { event_category: 'contact', event_label: 'homepage_quick_quote' });
+    window.open('https://wa.me/255716002790?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -448,9 +462,10 @@ export default function HomeClient() {
                 <input type="text" value={form.quantity} onChange={e => setForm(f => ({ ...f, quantity: e.target.value }))} placeholder="e.g. 50 cubic meters" className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Phone Number</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Phone Number (optional)</label>
                 <input type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="e.g. 0712 345 678" className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none" />
               </div>
+              {quoteError && <p role="alert" className="text-sm text-red-600">{quoteError}</p>}
               <button onClick={handleQuickQuote} className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mt-2 text-base">
                 <MessageCircle className="w-5 h-5" /> Get WhatsApp Estimate
               </button>

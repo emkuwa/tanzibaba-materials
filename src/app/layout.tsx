@@ -232,8 +232,8 @@ export default function RootLayout({
               var btnTarget = e.target.closest('button');
               if (btnTarget) {
                 var txt = btnTarget.textContent || '';
-                if ((txt.indexOf('Get Price') !== -1 || txt.indexOf('Get Quote') !== -1 || txt.indexOf('Send via WhatsApp') !== -1) && typeof gtag !== 'undefined') {
-                  gtag('event', 'quote_request', { 'event_category': 'conversion', 'event_label': window.location.pathname });
+                if ((txt.indexOf('Get Price') !== -1 || txt.indexOf('Get Quote') !== -1 || txt.indexOf('Request Quote') !== -1 || txt.indexOf('Send via WhatsApp') !== -1) && typeof gtag !== 'undefined') {
+                  gtag('event', 'quote_cta_click', { 'event_category': 'engagement', 'event_label': window.location.pathname });
                 }
               }
             });

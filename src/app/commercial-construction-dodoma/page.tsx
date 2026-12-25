@@ -45,7 +45,7 @@ export default function CommercialDodomaPage() {
                 </span>
               </h1>
               <p className="text-lg text-gray-300 leading-relaxed mb-8 max-w-2xl">
-                Commercial construction services in Tanzania's capital city. Tanzibaba delivers office complexes, retail centers, government buildings and mixed-use developments in Dodoma.
+                Commercial construction services in Tanzania&apos;s capital city. Tanzibaba delivers office complexes, retail centers, government buildings and mixed-use developments in Dodoma.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <a href="/major-projects#qualify" className="group inline-flex items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition-all shadow-2xl shadow-brand-600/40">
@@ -63,7 +63,7 @@ export default function CommercialDodomaPage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">Commercial Projects in Dodoma</h2>
-              <p className="text-gray-500 max-w-xl mx-auto">Tanzibaba delivers commercial construction projects across Dodoma, supporting the growth of Tanzania's capital city.</p>
+              <p className="text-gray-500 max-w-xl mx-auto">Tanzibaba delivers commercial construction projects across Dodoma, supporting the growth of Tanzania&apos;s capital city.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[

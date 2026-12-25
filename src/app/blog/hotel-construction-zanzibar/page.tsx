@@ -21,7 +21,7 @@ export default function HotelConstructionZanzibar() {
       <main>
         <article className="max-w-4xl mx-auto px-4 py-20">
           <h1 className="text-4xl font-extrabold text-gray-900 mb-4">Hotel Construction Zanzibar — Resorts, Villas & Hospitality Projects</h1>
-          <p className="text-gray-500 mb-8">Zanzibar's tourism sector continues to grow, driving demand for new hotels, resorts and hospitality developments. This guide covers construction considerations for hospitality projects in Zanzibar.</p>
+          <p className="text-gray-500 mb-8">Zanzibar&apos;s tourism sector continues to grow, driving demand for new hotels, resorts and hospitality developments. This guide covers construction considerations for hospitality projects in Zanzibar.</p>
 
           <section className="mb-12">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Construction in Zanzibar</h2>

@@ -128,7 +128,7 @@ export default function HowConcreteIsDelivered() {
 
             <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">Step 1 — Production at the Batching Facility</h2>
             <p>
-              Every delivery starts at a concrete batching plant. Here, raw materials — cement, sand, coarse aggregate, and water — are precisely measured and mixed according to the specified concrete grade. In Dar es Salaam, plants like Tanzibaba's use computer-controlled batching systems to ensure every cubic metre meets the required strength and workability standards.
+              Every delivery starts at a concrete batching plant. Here, raw materials — cement, sand, coarse aggregate, and water — are precisely measured and mixed according to the specified concrete grade. In Dar es Salaam, plants like Tanzibaba&apos;s use computer-controlled batching systems to ensure every cubic metre meets the required strength and workability standards.
             </p>
             <p>
               Before the concrete is loaded into the mixer truck, quality control tests are performed. A slump test measures workability, and cubes may be sampled for compressive strength testing at 7 and 28 days. The water-cement ratio is verified to ensure it matches the design mix. Only once the batch passes inspection is it released for delivery. This quality assurance is one of the main advantages of ready-mix over site-mixed concrete.
@@ -150,7 +150,7 @@ export default function HowConcreteIsDelivered() {
               When the mixer truck arrives at your site, the driver positions the truck as close to the pour area as possible. The chute — a folding metal trough attached to the rear of the drum — is extended to direct the concrete flow. For ground-level pours with good truck access, concrete can be placed directly from the chute into the formwork.
             </p>
             <p>
-              If the truck cannot get close enough — due to narrow access roads, gates, or the distance to the pour area — a concrete pump is used. In this case, the truck discharges into the pump's hopper, and the pump delivers the concrete through hoses to the exact point of placement. Pump setup typically takes 15–30 minutes and should be completed before the first truck arrives to avoid delays.
+              If the truck cannot get close enough — due to narrow access roads, gates, or the distance to the pour area — a concrete pump is used. In this case, the truck discharges into the pump&apos;s hopper, and the pump delivers the concrete through hoses to the exact point of placement. Pump setup typically takes 15–30 minutes and should be completed before the first truck arrives to avoid delays.
             </p>
             <p>
               Before the pour begins, the site must be fully prepared: formwork should be checked and braced, reinforcement inspected and tied, and all tools — vibrators, screeds, floats, and finishing tools — should be ready. A good practice is to have a dedicated person communicating with the truck driver and pump operator to coordinate the flow of concrete.
@@ -193,7 +193,7 @@ export default function HowConcreteIsDelivered() {
 
             <h2 className="text-2xl font-bold text-gray-900 mt-12 mb-6">How Long Does Concrete Stay Fresh?</h2>
             <p>
-              Concrete has a limited working life — typically 60 to 90 minutes from the moment water is added at the batching plant. In Dar es Salaam's hot climate, this window can be even shorter. High temperatures accelerate the hydration process, causing concrete to stiffen more quickly. This is why delivery timing and site readiness are absolutely critical.
+              Concrete has a limited working life — typically 60 to 90 minutes from the moment water is added at the batching plant. In Dar es Salaam&apos;s hot climate, this window can be even shorter. High temperatures accelerate the hydration process, causing concrete to stiffen more quickly. This is why delivery timing and site readiness are absolutely critical.
             </p>
             <p>
               If your site is not ready when the truck arrives, the concrete may start to set before it can be placed and finished. The result is a poor-quality pour with reduced strength, surface defects, and potential structural issues. To extend the working time, concrete can be batched with retarder admixtures, which delay the setting reaction and can provide up to 2–3 hours of workability in hot conditions.
@@ -255,7 +255,7 @@ export default function HowConcreteIsDelivered() {
             <div className="space-y-6 my-6">
               <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
                 <h3 className="font-bold text-gray-900 mb-2">How long does concrete stay fresh in a mixer truck?</h3>
-                <p className="text-sm text-gray-700">Ready-mix concrete typically remains workable for 60 to 90 minutes from the time water is added at the batching plant. In Dar es Salaam's hot climate, this window can be shorter, which is why delivery scheduling and site preparation are critical. Retarder admixtures can extend the working time to 2–3 hours if needed.</p>
+                <p className="text-sm text-gray-700">Ready-mix concrete typically remains workable for 60 to 90 minutes from the time water is added at the batching plant. In Dar es Salaam&apos;s hot climate, this window can be shorter, which is why delivery scheduling and site preparation are critical. Retarder admixtures can extend the working time to 2–3 hours if needed.</p>
               </div>
               <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
                 <h3 className="font-bold text-gray-900 mb-2">Does the mixer truck add water on site?</h3>
@@ -263,11 +263,11 @@ export default function HowConcreteIsDelivered() {
               </div>
               <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
                 <h3 className="font-bold text-gray-900 mb-2">What happens if the mixer truck gets stuck in traffic?</h3>
-                <p className="text-sm text-gray-700">Dar es Salaam traffic is a common challenge for concrete delivery. Suppliers account for this by scheduling deliveries during off-peak hours and maintaining communication with drivers. If a truck is delayed, the drum continues rotating to keep the concrete agitated. If the delay exceeds the concrete's working time, the load may be rejected and a fresh batch dispatched.</p>
+                <p className="text-sm text-gray-700">Dar es Salaam traffic is a common challenge for concrete delivery. Suppliers account for this by scheduling deliveries during off-peak hours and maintaining communication with drivers. If a truck is delayed, the drum continues rotating to keep the concrete agitated. If the delay exceeds the concrete&apos;s working time, the load may be rejected and a fresh batch dispatched.</p>
               </div>
               <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
                 <h3 className="font-bold text-gray-900 mb-2">Do I need a concrete pump for delivery?</h3>
-                <p className="text-sm text-gray-700">Not always. For ground-level pours where the mixer truck can park next to the formwork, concrete can be placed directly via the truck's chute. You need a pump when the truck cannot access the pour area, when pouring upper-floor slabs, or for large-volume pours where fast placement is essential.</p>
+                <p className="text-sm text-gray-700">Not always. For ground-level pours where the mixer truck can park next to the formwork, concrete can be placed directly via the truck&apos;s chute. You need a pump when the truck cannot access the pour area, when pouring upper-floor slabs, or for large-volume pours where fast placement is essential.</p>
               </div>
               <div className="bg-gray-50 rounded-2xl p-6 border border-gray-200">
                 <h3 className="font-bold text-gray-900 mb-2">How much concrete can a mixer truck carry?</h3>

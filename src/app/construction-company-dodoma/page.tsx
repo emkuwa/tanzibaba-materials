@@ -45,7 +45,7 @@ export default function DodomaPage() {
                 </span>
               </h1>
               <p className="text-lg text-gray-300 leading-relaxed mb-8 max-w-2xl">
-                Tanzibaba is a premier construction company serving Dodoma, Tanzania's capital city. We deliver commercial, government and infrastructure projects with a focus on quality, safety and on-time delivery.
+                Tanzibaba is a premier construction company serving Dodoma, Tanzania&apos;s capital city. We deliver commercial, government and infrastructure projects with a focus on quality, safety and on-time delivery.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <a href="/major-projects#qualify" className="group inline-flex items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition-all shadow-2xl shadow-brand-600/40">
@@ -63,7 +63,7 @@ export default function DodomaPage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">Why Tanzibaba Dodoma?</h2>
-              <p className="text-gray-500 max-w-xl mx-auto">Trusted construction partner for commercial, government and infrastructure projects in Tanzania's capital.</p>
+              <p className="text-gray-500 max-w-xl mx-auto">Trusted construction partner for commercial, government and infrastructure projects in Tanzania&apos;s capital.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[

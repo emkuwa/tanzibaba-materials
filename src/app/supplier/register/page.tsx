@@ -126,7 +126,7 @@ export default function SupplierRegisterPage() {
                   </button>
 
                   <p className="text-xs text-gray-400 text-center">
-                    By registering, you agree to Tanzibaba's terms and conditions. Our team will verify your application.
+                    By registering, you agree to Tanzibaba&apos;s terms and conditions. Our team will verify your application.
                   </p>
                 </form>
               </div>

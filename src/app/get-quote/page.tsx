@@ -399,7 +399,8 @@ export default function GetQuotePage() {
       return (
         <div>
           <h2 className="text-xl font-bold text-gray-900 mt-1 mb-1">What materials do you need?</h2>
-          <p className="text-sm text-gray-500 mb-5">We'll help determine the best product, size and quantity.</p>
+          <p className="text-sm text-gray-500 mb-5">We&apos;ll help determine the best product, size and quantity.</p>
+          <Link href="/products" className="block rounded-xl border border-brand-200 bg-brand-50 text-brand-700 font-semibold text-sm p-4 mb-4">Steel, pipes, tanks, boards and special concrete: choose technical specifications and request a quotation →</Link>
           <div className="space-y-2">
             {productCategories.map(c => (
               <button key={c.id} onClick={() => { setProductCategory(c.id); setProjectType(''); setProjectStage(''); setSelectedGrades([]); setGravelRequirements([]); setPump(null); }}

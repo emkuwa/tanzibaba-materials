@@ -63,7 +63,7 @@ export default function ConstructionZanzibarPage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">Our Services in Zanzibar</h2>
-              <p className="text-gray-500 max-w-xl mx-auto text-sm">From concept to completion — construction services tailored to Zanzibar's unique environment and project requirements.</p>
+              <p className="text-gray-500 max-w-xl mx-auto text-sm">From concept to completion — construction services tailored to Zanzibar&apos;s unique environment and project requirements.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[

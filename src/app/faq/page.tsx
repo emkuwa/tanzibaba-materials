@@ -28,19 +28,19 @@ const faqGroups = [
     questions: [
       {
         q: 'What concrete grades do you offer?',
-        a: 'We supply ready-mix concrete in grades C10 through C50. The most common grades for residential construction are C20 and C25, while commercial projects typically use C30 or higher. Our team can help you select the right grade for your project.',
+        a: 'We accept enquiries for nominal ready-mix grades C10 through C55 and specified special mixes. Use the grade specified by your project engineer; availability and documentation are confirmed per order.',
       },
       {
         q: 'What is ready-mix concrete?',
-        a: 'Ready-mix concrete is pre-mixed at a batching plant and delivered to your site in a truck. It ensures consistent quality, precise mix proportions, and saves time compared to mixing on-site. It is ideal for foundations, slabs, columns, and beams.',
+        a: 'Ready-mix concrete is pre-mixed at a batching plant and delivered to your site in a truck. It can support consistent batching and coordinated placement when the mix and delivery conditions meet project requirements. It is ideal for foundations, slabs, columns, and beams.',
       },
       {
         q: 'Do you supply concrete blocks and paving?',
-        a: 'Yes. We manufacture and deliver concrete blocks, paving blocks, and culvert pipes across Dar es Salaam and Zanzibar. Blocks are available in standard and custom sizes.',
+        a: 'We accept supply enquiries for concrete blocks, paving blocks and culvert pipes. Confirm dimensions, strength requirements, delivery and availability in your quotation.',
       },
       {
         q: 'What aggregates do you sell?',
-        a: 'We supply sand, gravel, ballast, and road base materials in various sizes. All aggregates are sourced from quality-controlled quarries and tested to meet Tanzanian standards.',
+        a: 'We supply sand, gravel, ballast, and road base materials in various sizes. Confirm the grading, intended use and required test or compliance documents with each quotation.',
       },
     ],
   },
@@ -49,19 +49,19 @@ const faqGroups = [
     questions: [
       {
         q: 'How do I get a price quote?',
-        a: 'You can request a quote through our website by visiting the Get a Quote page, or contact us directly via WhatsApp at +255 716 002 790. We provide same-day quotes for standard orders.',
+        a: 'You can request a quote through our website by visiting the Get a Quote page, or contact us directly via WhatsApp at +255 716 002 790. Send your specifications, quantity, delivery location and required date.',
       },
       {
         q: 'What is the minimum order quantity?',
-        a: 'Minimum order quantities vary by product. For ready-mix concrete, the minimum is typically 5 cubic meters. For aggregates and blocks, please contact us for specific minimums based on your delivery location.',
+        a: 'Minimum order quantities vary by product. Minimums depend on product, batch or transport constraints and delivery location; confirm the minimum with your quote.',
       },
       {
         q: 'Do prices include delivery?',
-        a: 'Our quoted prices include production costs. Delivery fees depend on the quantity ordered and the distance to your site. We provide transparent delivery cost breakdowns with every quote.',
+        a: 'Confirm whether the quotation includes delivery, unloading, pumping and VAT. These can depend on the quantity and delivery location.',
       },
       {
         q: 'What payment methods do you accept?',
-        a: 'We accept bank transfers, mobile money (M-Pesa, Tigo Pesa), and cash on delivery for qualifying orders. Payment terms can be arranged for large or recurring orders.',
+        a: 'Confirm accepted payment methods, deposit requirements and payment terms in the written quotation before ordering.',
       },
     ],
   },
@@ -74,15 +74,15 @@ const faqGroups = [
       },
       {
         q: 'How long does delivery take?',
-        a: 'For Dar es Salaam, standard delivery is within 2-4 hours of order confirmation. For Zanzibar and upcountry locations, delivery is typically scheduled within 24-48 hours. Rush delivery is available for urgent projects.',
+        a: 'Timing depends on order specifications, availability, transport and the delivery site. Confirm the dispatch schedule before ordering.',
       },
       {
         q: 'Can I schedule a specific delivery time?',
-        a: 'Yes. We offer scheduled delivery windows to ensure your concrete arrives when your crew is ready. We recommend confirming your delivery window at least 24 hours in advance.',
+        a: 'Request a specific delivery time and confirm the schedule in writing before mobilising your crew.',
       },
       {
         q: 'Do you provide a concrete pump service?',
-        a: 'Yes. We offer concrete pump rental with experienced operators for projects requiring concrete placement at height or over distance. Both line pumps and boom pumps are available.',
+        a: 'We accept line and boom pump enquiries. Provide the required reach, placement height, site access and volume; equipment and operator availability are confirmed in the quotation.',
       },
     ],
   },
@@ -91,15 +91,15 @@ const faqGroups = [
     questions: [
       {
         q: 'Do your products meet Tanzanian standards?',
-        a: 'All our products are tested and comply with Tanzania Bureau of Standards (TBS) requirements. We provide test certificates and compliance documentation upon request.',
+        a: 'Compliance depends on the specific product and applicable project requirements. Request the relevant test reports, conformity documentation and batch records before ordering; no blanket certification is implied.',
       },
       {
-        q: 'Can I visit your batching plant?',
-        a: 'Yes. We welcome site visits to our batching plants. Contact us to schedule a visit so you can see our production process and quality control measures firsthand.',
+        q: 'Can I request a production facility visit?',
+        a: 'Contact Tanzibaba to request a visit or inspection. Access to the relevant facility must be confirmed in advance.',
       },
       {
         q: 'Do you offer technical support for my project?',
-        a: 'Absolutely. Our team includes experienced engineers who can advise on concrete grades, mix designs, and construction best practices for your specific project requirements.',
+        a: 'Send your engineer-approved specification or BOQ so the team can coordinate a materials enquiry. Design approval remains with the responsible project engineer.',
       },
     ],
   },

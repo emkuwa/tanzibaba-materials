@@ -40,16 +40,16 @@ const districtNames: Record<string, string> = {
 };
 
 const overviewData: Record<string, { desc: string; features: string[] }> = {
-  'gravel-supplier-dar-es-salaam': { desc: 'Premium gravel supply in Dar es Salaam for construction, road building, and infrastructure projects. Quality-controlled gravel grades for all applications.', features: ['Quality-graded gravel for construction', 'Multiple sizes from crusher dust to 40mm+', 'Bulk delivery across Dar es Salaam', 'Competitive direct pricing with VAT included'] },
-  'crushed-stone-supplier-dar-es-salaam': { desc: 'Premium crushed stone supply in Dar es Salaam for commercial, industrial, and infrastructure projects. Produced from quality-controlled crushing operations at our Lugoba plant.', features: ['Quality crushed stone from Lugoba', 'Multiple grades: 6mm, 10mm, 14mm, 20mm, 40mm', 'Suitable for concrete production and road construction', 'Bulk delivery available across Dar es Salaam'] },
+  'gravel-supplier-dar-es-salaam': { desc: 'Premium gravel supply in Dar es Salaam for construction, road building, and infrastructure projects. Quality-controlled gravel grades for all applications.', features: ['Quality-graded gravel for construction', 'Multiple sizes from crusher dust to 40mm+', 'Bulk delivery across Dar es Salaam', 'Request delivered pricing and VAT treatment'] },
+  'crushed-stone-supplier-dar-es-salaam': { desc: 'Premium crushed stone supply in Dar es Salaam for commercial, industrial, and infrastructure projects. Confirm source, required grading and test documents with your quotation.', features: ['Nominal crushed stone grading options', 'Multiple grades: 6mm, 10mm, 14mm, 20mm, 40mm', 'Suitable for concrete production and road construction', 'Bulk delivery available across Dar es Salaam'] },
   'road-construction-materials': { desc: 'Road construction materials supply in Dar es Salaam. Aggregates, gravel, base course, concrete, and crushed stone for road building and infrastructure projects.', features: ['Complete road construction materials package', 'Base course and sub-base materials', 'Concrete for bridges, culverts and drainage', 'Aggregates for asphalt production and road surfacing'] },
-  'aggregates-supplier-dar-es-salaam': { desc: 'Construction aggregates supply in Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects.', features: ['Full range of construction aggregates', 'Quality-controlled production from our Lugoba crusher', 'Competitive bulk pricing with VAT included', 'Reliable delivery scheduling across all districts'] },
-  'aggregates-supplier-kinondoni': { desc: 'Construction aggregates supply in Kinondoni, Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects in Kinondoni.', features: ['Full range of construction aggregates', 'Quality-controlled production from our Lugoba crusher', 'Competitive bulk pricing with VAT included', 'Reliable delivery scheduling in Kinondoni'] },
-  'aggregates-supplier-ubungo': { desc: 'Construction aggregates supply in Ubungo, Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects in Ubungo.', features: ['Full range of construction aggregates', 'Quality-controlled production from our Lugoba crusher', 'Competitive bulk pricing with VAT included', 'Reliable delivery scheduling in Ubungo'] },
-  'aggregates-supplier-kigamboni': { desc: 'Construction aggregates supply in Kigamboni, Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects in Kigamboni.', features: ['Full range of construction aggregates', 'Quality-controlled production from our Lugoba crusher', 'Competitive bulk pricing with VAT included', 'Reliable delivery scheduling in Kigamboni'] },
-  'kokoto-supplier-dar-es-salaam': { desc: 'Kokoto (gravel) supply in Dar es Salaam. Quality crushed stone and gravel for construction, concrete production, and road building. Direct from our crushing operations at Lugoba.', features: ['Quality kokoto (gravel) supply', 'Multiple sizes: 6mm, 10mm, 14mm, 20mm, 40mm', 'Ideal for concrete production and road construction', 'Bulk delivery across Dar es Salaam and Coast region'] },
-  'construction-materials-dar-es-salaam': { desc: 'Comprehensive construction materials supply in Dar es Salaam. Ready-mix concrete, gravel, crushed stone, aggregates, and road construction materials for projects of all sizes.', features: ['Ready-mix concrete grades C10 to C50', 'Gravel and crushed stone from Lugoba', 'Construction aggregates for all applications', 'Road construction materials for infrastructure projects'] },
-  'ready-mix-concrete-dar-es-salaam': { desc: 'Premium ready-mix concrete supply in Dar es Salaam. Grades C10 to C50 with washed sand technology and computerized batching across all districts.', features: ['Grades C10 to C50 for all project types', 'Washed sand technology for superior strength', 'Fast delivery within 24-48 hours', 'Pricing includes 18% VAT'] },
+  'aggregates-supplier-dar-es-salaam': { desc: 'Construction aggregates supply in Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects.', features: ['Full range of construction aggregates', 'Ask for required grading and documentation', 'Bulk quote with VAT and delivery confirmed', 'Reliable delivery scheduling across all districts'] },
+  'aggregates-supplier-kinondoni': { desc: 'Construction aggregates supply in Kinondoni, Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects in Kinondoni.', features: ['Full range of construction aggregates', 'Ask for required grading and documentation', 'Bulk quote with VAT and delivery confirmed', 'Reliable delivery scheduling in Kinondoni'] },
+  'aggregates-supplier-ubungo': { desc: 'Construction aggregates supply in Ubungo, Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects in Ubungo.', features: ['Full range of construction aggregates', 'Ask for required grading and documentation', 'Bulk quote with VAT and delivery confirmed', 'Reliable delivery scheduling in Ubungo'] },
+  'aggregates-supplier-kigamboni': { desc: 'Construction aggregates supply in Kigamboni, Dar es Salaam. Gravel, crushed stone, and base course materials for commercial, industrial, and residential projects in Kigamboni.', features: ['Full range of construction aggregates', 'Ask for required grading and documentation', 'Bulk quote with VAT and delivery confirmed', 'Reliable delivery scheduling in Kigamboni'] },
+  'kokoto-supplier-dar-es-salaam': { desc: 'Kokoto (gravel) supply in Dar es Salaam. Quality crushed stone and gravel for construction, concrete production, and road building. Confirm grading and origin for the order.', features: ['Quality kokoto (gravel) supply', 'Multiple sizes: 6mm, 10mm, 14mm, 20mm, 40mm', 'Ideal for concrete production and road construction', 'Bulk delivery across Dar es Salaam and Coast region'] },
+  'construction-materials-dar-es-salaam': { desc: 'Comprehensive construction materials supply in Dar es Salaam. Ready-mix concrete, gravel, crushed stone, aggregates, and road construction materials for projects of all sizes.', features: ['Ready-mix concrete grades C10 to C50', 'Gravel and crushed stone enquiries', 'Construction aggregates for all applications', 'Road construction materials for infrastructure projects'] },
+  'ready-mix-concrete-dar-es-salaam': { desc: 'Premium ready-mix concrete supply in Dar es Salaam. Enquire by grade, quantity, delivery site and approved specification.', features: ['Request the engineer-specified concrete grade', 'Confirm mix design and testing requirements', 'Confirm delivery availability and schedule', 'Confirm VAT, delivery and pumping in the quote'] },
   'blocks-supplier-dar-es-salaam': { desc: 'Premium concrete blocks supply in Dar es Salaam. Hollow blocks, solid blocks, paving blocks, and kerbstones for walls, fencing, driveways, and construction projects.', features: ['Hollow blocks: 140x190x390, 190x190x390, 230x190x390mm', 'Solid blocks: 90x190x390 to 220x190x390mm', 'Paving blocks and kerbstones for landscaping', 'Bulk delivery across Dar es Salaam'] },
   'paving-blocks-dar-es-salaam': { desc: 'Premium paving blocks and paver tiles supply in Dar es Salaam. Interlocking paving blocks for driveways, walkways, patios, parking areas, and landscaping.', features: ['Paving blocks: 200x100x80, 200x100x60, 220x110x80mm', 'Paver tiles: 60mm and 20mm thickness', 'Kerbstones: 500x250x100 and 500x250x150mm', 'Bulk delivery across Dar es Salaam and surrounding areas'] },
   'culvert-pipes-dar-es-salaam': { desc: 'Premium concrete culvert pipes supply in Dar es Salaam. Round pipes and box culverts for drainage, road crossings, driveways, and infrastructure projects.', features: ['Round pipes: 400mm, 500mm, 600mm diameter x 1050mm', 'Box culverts: 900x900x100 and 1200x900x100mm', 'Small drainage and large river crossing options', 'Bulk delivery across Dar es Salaam and Coast region'] },
@@ -68,11 +68,11 @@ const productImages: Record<string, string> = {
 };
 
 const districtPages: Record<string, { desc: string; features: string[] }> = {
-  'ready-mix-concrete-kinondoni': { desc: 'Premium ready-mix concrete supply in Kinondoni, Dar es Salaam. Serving Magomeni, Mikocheni, Sinza, Kawe, Kunduchi, Tegeta, and all Kinondoni wards with fast delivery and consistent quality.', features: ['Batch plants serving all Kinondoni wards', 'Grades C10-C50 with washed sand technology', 'Coverage: Magomeni to Tegeta, Sinza to Kawe', 'Fast delivery for residential and commercial projects'] },
-  'ready-mix-concrete-ubungo': { desc: 'Premium ready-mix concrete supply in Ubungo, Dar es Salaam. Serving Kimara, Mbezi, Gongo la Mboto, Ubungo Makati, and all Ubungo wards with quality-controlled concrete.', features: ['Strategic production location near Ubungo area', 'Grades C10-C50 available for all project types', 'Coverage: Kimara, Mbezi, Gongo la Mboto, Saranga', 'Reliable delivery for residential and commercial construction'] },
-  'ready-mix-concrete-ilala': { desc: 'Premium ready-mix concrete supply in Ilala, Dar es Salaam. Serving Kariakoo, Upanga, Buguruni, Ukonga, Pugu, and all Ilala wards with quality-controlled ready-mix concrete.', features: ['Batch plants serving central and south Ilala', 'Grades C10-C50 for residential and commercial projects', 'Coverage: Kariakoo to Pugu, Upanga to Ukonga', 'Fast delivery for city-centre and suburban projects'] },
-  'ready-mix-concrete-temeke': { desc: 'Premium ready-mix concrete supply in Temeke, Dar es Salaam. Serving Mbagala, Kurasini, Mtoni, Chamazi, and all Temeke wards with reliable concrete delivery.', features: ['Batch plants serving all Temeke districts', 'Grades C10-C50 for residential and industrial projects', 'Coverage: Mbagala, Kurasini, Mtoni, Chamazi', 'Reliable delivery across south Dar es Salaam'] },
-  'ready-mix-concrete-kigamboni': { desc: 'Premium ready-mix concrete supply in Kigamboni, Dar es Salaam. Serving Kigamboni town, Vijibweni, Tungi, and the entire Kigamboni peninsula with fresh concrete delivery.', features: ['Batch plants serving the Kigamboni peninsula', 'Grades C10-C50 available', 'Coverage: Kigamboni town, Vijibweni, Tungi, Mjimwema', 'Fresh concrete delivery across the bridge corridor'] },
+  'ready-mix-concrete-kinondoni': { desc: 'Premium ready-mix concrete supply in Kinondoni, Dar es Salaam. Serving Magomeni, Mikocheni, Sinza, Kawe, Kunduchi, Tegeta, and all Kinondoni wards with fast delivery and consistent quality.', features: ['Request delivery by ward and site', 'Request grade and mix documentation', 'Coverage: Magomeni to Tegeta, Sinza to Kawe', 'Fast delivery for residential and commercial projects'] },
+  'ready-mix-concrete-ubungo': { desc: 'Premium ready-mix concrete supply in Ubungo, Dar es Salaam. Serving Kimara, Mbezi, Gongo la Mboto, Ubungo Makati, and all Ubungo wards with quality-controlled concrete.', features: ['Confirm delivery arrangements for Ubungo', 'Grades C10-C50 available for all project types', 'Coverage: Kimara, Mbezi, Gongo la Mboto, Saranga', 'Reliable delivery for residential and commercial construction'] },
+  'ready-mix-concrete-ilala': { desc: 'Premium ready-mix concrete supply in Ilala, Dar es Salaam. Serving Kariakoo, Upanga, Buguruni, Ukonga, Pugu, and all Ilala wards with quality-controlled ready-mix concrete.', features: ['Request delivery to central and south Ilala', 'Grades C10-C50 for residential and commercial projects', 'Coverage: Kariakoo to Pugu, Upanga to Ukonga', 'Fast delivery for city-centre and suburban projects'] },
+  'ready-mix-concrete-temeke': { desc: 'Premium ready-mix concrete supply in Temeke, Dar es Salaam. Serving Mbagala, Kurasini, Mtoni, Chamazi, and all Temeke wards with reliable concrete delivery.', features: ['Request delivery by site in Temeke', 'Grades C10-C50 for residential and industrial projects', 'Coverage: Mbagala, Kurasini, Mtoni, Chamazi', 'Reliable delivery across south Dar es Salaam'] },
+  'ready-mix-concrete-kigamboni': { desc: 'Premium ready-mix concrete supply in Kigamboni, Dar es Salaam. Serving Kigamboni town, Vijibweni, Tungi, and the entire Kigamboni peninsula with fresh concrete delivery.', features: ['Confirm delivery arrangements for Kigamboni', 'Grades C10-C50 available', 'Coverage: Kigamboni town, Vijibweni, Tungi, Mjimwema', 'Fresh concrete delivery across the bridge corridor'] },
   'ready-mix-concrete-bagamoyo': { desc: 'Premium ready-mix concrete supply in Bagamoyo. Quality concrete delivered from Dar es Salaam to Bagamoyo town and surrounding areas.', features: ['Delivery from Dar es Salaam', 'Grades C10-C50 for residential and commercial projects', 'Coverage: Bagamoyo town centre and suburbs', 'Scheduled delivery for reliable project planning'] },
   'ready-mix-concrete-kibaha': { desc: 'Premium ready-mix concrete supply in Kibaha. Quality concrete delivered from Dar es Salaam to Kibaha town and the Morogoro Road corridor.', features: ['Delivery from Dar es Salaam', 'Grades C10-C50 for all project types', 'Coverage: Kibaha town centre and surrounding areas', 'Reliable scheduling for coastal region projects'] },
 };
@@ -267,8 +267,8 @@ function AreaSection({ area, mt }: { area: NonNullable<ReturnType<typeof getArea
   const isRoad = mt.slug === 'road-construction-materials';
 
   const areaFaqs = [
-    { q: `Do you supply ${mt.name.toLowerCase()} in ${area.name}?`, a: `Yes, we supply ${mt.name.toLowerCase()} to ${area.name} in ${area.district}. Our facilities serve the ${area.landmark} area with reliable delivery services.` },
-    { q: `How quickly can you deliver to ${area.name}?`, a: `We recommend ordering 24-48 hours in advance for standard deliveries. Our locations across Dar es Salaam ensure fast delivery to ${area.name} and surrounding areas.` },
+    { q: `Do you supply ${mt.name.toLowerCase()} in ${area.name}?`, a: `Yes, we supply ${mt.name.toLowerCase()} to ${area.name} in ${area.district}. Confirm delivery access and availability for the ${area.landmark} area.` },
+    { q: `How quickly can you deliver to ${area.name}?`, a: `Confirm availability, dispatch schedule and site access before planning the pour in ${area.name}.` },
     { q: `What quantities are available for delivery to ${area.name}?`, a: `We supply projects of all sizes in ${area.name} — from small home renovations to large commercial and infrastructure developments.` },
     { q: `How do I order materials for my ${area.name} project?`, a: `Use our online Quick Price tool for an instant estimate, or contact us on WhatsApp. Our team will confirm availability, pricing, and delivery scheduling for your ${area.name} project.` },
   ];
@@ -319,7 +319,7 @@ function AreaSection({ area, mt }: { area: NonNullable<ReturnType<typeof getArea
             <div className="text-center p-8 rounded-2xl border border-gray-100 bg-gray-50">
               <div className="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><HardHat className="w-7 h-7 text-brand-600" /></div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Direct Supply Pricing</h3>
-              <p className="text-sm text-gray-600">No middlemen, no markups. Direct from our production facilities to your project site in {area.name}. All quotes include VAT for full transparency.</p>
+              <p className="text-sm text-gray-600">Request a delivered quote for your project site in {area.name}, including VAT treatment, quantity and any additional services.</p>
             </div>
           </div>
 
@@ -328,8 +328,8 @@ function AreaSection({ area, mt }: { area: NonNullable<ReturnType<typeof getArea
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {[
-              { title: 'Quality Control', text: `Every batch produced under strict quality control. We test for consistency, grading, and strength — essential for projects in ${area.name}.` },
-              { title: `Fast Delivery to ${area.name}`, text: `With facilities strategically positioned across Dar es Salaam, we deliver quickly to ${area.name} and surrounding ${area.district} areas.` },
+              { title: 'Quality Control', text: `Request the relevant grading, batch and strength documentation for projects in ${area.name}.` },
+              { title: `Fast Delivery to ${area.name}`, text: `Delivery to ${area.name} and surrounding ${area.district} areas depends on access, availability and schedule.` },
               { title: 'Flexible Volume Options', text: `Whether you need a small load for a home in ${area.name} or bulk supply for a ${area.district} commercial development, we have the capacity.` },
               { title: 'Expert Support', text: `Our team helps you select the right materials for your specific project requirements in ${area.name}. Contact us for technical advice.` },
             ].map((item, i) => (
@@ -655,7 +655,7 @@ function MaterialsLocationContent({ slug }: { slug: string }) {
     { q: `Do you supply ${name.toLowerCase()} in ${locName}?`, a: `Yes, we supply ${name.toLowerCase()} to ${locName}${location ? `, ${location.region}` : ''}. Contact us for pricing and availability.` },
     { q: `How do I order ${name.toLowerCase()} in ${locName}?`, a: `Use our online Quick Price tool for an instant estimate, or contact us on WhatsApp. We deliver to ${locName} and surrounding areas.` },
     { q: `What quantities of ${name.toLowerCase()} can I order?`, a: 'We supply projects of all sizes — from small residential deliveries to large commercial and infrastructure developments.' },
-    { q: 'Do your prices include VAT?', a: 'Yes, all our quoted prices include 18% VAT. Contact us for a detailed quotation.' },
+    { q: 'Do your prices include VAT?', a: 'Confirm VAT treatment, delivery and other charges in your detailed quotation.' },
   ];
 
   const desc = location
@@ -703,7 +703,7 @@ function MaterialsLocationContent({ slug }: { slug: string }) {
             <div className="text-center p-8 rounded-2xl border border-gray-100 bg-gray-50">
               <div className="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><Scale className="w-7 h-7 text-brand-600" /></div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Direct Pricing</h3>
-              <p className="text-sm text-gray-600">No middlemen, no markups. All quotes include VAT for full transparency.</p>
+              <p className="text-sm text-gray-600">Compare the quoted material, quantity, delivery and VAT treatment.</p>
             </div>
           </div>
 
@@ -712,7 +712,7 @@ function MaterialsLocationContent({ slug }: { slug: string }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {[
-              { title: 'Quality Control', text: `All ${name.toLowerCase()} materials are produced under strict quality control, ensuring consistency for your projects in ${locName}.` },
+              { title: 'Quality Control', text: `Confirm the required product specifications and documentation for your project in ${locName}.` },
               { title: `Coverage in ${locName}`, text: `We deliver ${name.toLowerCase()} to ${locName}${location ? `, ${location.region}` : ''}. Contact us for delivery scheduling.` },
               { title: 'Flexible Volumes', text: 'We supply projects of all sizes — from small residential to large commercial and infrastructure developments.' },
               { title: 'Expert Support', text: 'Our team helps you select the right materials. Contact us for technical advice and recommendations.' },
@@ -799,12 +799,12 @@ function OverviewContent({ slug }: { slug: string }) {
   ] : slug.startsWith('ready-mix-concrete') ? [
     { q: 'What concrete grades do you supply?', a: 'C10 to C50 including C25 for foundations and C30 for commercial buildings.' },
     { q: 'What is washed sand technology?', a: 'Washed sand is cleaned to remove impurities, resulting in stronger, more durable concrete.' },
-    { q: 'How do you ensure consistent concrete quality?', a: 'We use washed sand technology, computerized batching, and on-site quality control testing to ensure every delivery meets specified grade requirements.' },
+    { q: 'How do you ensure consistent concrete quality?', a: 'Request the approved mix design, batch records and required fresh/hardened concrete test results for the specified grade.' },
     { q: 'How do I calculate how much concrete I need?', a: 'Multiply area (length x width) by thickness. Contact us for help.' },
-    { q: 'Do your prices include VAT?', a: 'Yes, all quoted prices include 18% VAT.' },
+    { q: 'Do your prices include VAT?', a: 'Confirm VAT treatment and the delivered total in your quotation.' },
   ] : slug.startsWith('blocks') ? [
     { q: 'What types of concrete blocks do you supply?', a: 'Hollow blocks (140x190x390, 190x190x390, 230x190x390mm) and solid blocks (90x190x390 to 220x190x390mm).' },
-    { q: 'Which block size is best for wall construction?', a: '140x190x390mm hollow blocks for standard walls, 190x190x390mm for load-bearing walls.' },
+    { q: 'Which block size is best for wall construction?', a: 'Confirm wall type, required strength, dimensions and structural design with the project engineer.' },
     { q: 'Can you deliver blocks to my project site?', a: 'Yes, across Dar es Salaam including Kinondoni, Ubungo, Ilala, Temeke, and Kigamboni.' },
     { q: 'How many blocks do I need?', a: 'Calculate wall area divided by block face area. Contact us for assistance.' },
   ] : slug.startsWith('paving') ? [
@@ -814,7 +814,7 @@ function OverviewContent({ slug }: { slug: string }) {
     { q: 'Can I order for a landscaping project?', a: 'Yes, all paving products for landscaping are available.' },
   ] : slug.startsWith('culvert') ? [
     { q: 'What culvert pipe sizes do you supply?', a: 'Round pipes: 400mm, 500mm, 600mm dia x 1050mm. Box culverts: 900x900x100 and 1200x900x100mm.' },
-    { q: 'Which size do I need for a driveway crossing?', a: '400mm or 500mm diameter round pipe for standard crossings.' },
+    { q: 'Which size do I need for a driveway crossing?', a: 'The required culvert diameter depends on hydraulic and structural design, loading and site conditions. Confirm the engineered specification.' },
     { q: 'Do you deliver culvert pipes across Dar es Salaam?', a: 'Yes, to all districts and surrounding areas.' },
     { q: 'How do I order culvert pipes?', a: 'Use our online quote tool or contact us on WhatsApp.' },
   ] : [

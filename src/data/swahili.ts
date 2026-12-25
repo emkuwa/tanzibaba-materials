@@ -39,7 +39,7 @@ export const swahiliServiceMap: Record<string, { sw: string; title: string; desc
   'construction-company': {
     sw: 'kampuni-ya-ujenzi',
     title: 'Kampuni ya Ujenzi (Construction Company)',
-    desc: (loc) => `Tanzibaba ni kampuni ya ujenzi ${loc}. Tunafanya ujenzi wa majengo ya biashara, viwanda, barabara, na miradi ya serikali. Class 1 contractor — quality na reliability.`,
+    desc: (loc) => `Tanzibaba ni kampuni ya ujenzi ${loc}. Tunafanya ujenzi wa majengo ya biashara, viwanda, barabara, na miradi ya serikali. Tuma mahitaji ya mradi ili kuthibitisha uwezo na nyaraka zinazohitajika.`,
   },
   'commercial-construction': {
     sw: 'ujenzi-wa-majengo-ya-biashara',

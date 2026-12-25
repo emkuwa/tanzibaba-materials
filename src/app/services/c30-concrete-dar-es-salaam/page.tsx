@@ -100,7 +100,7 @@ export default function C30ConcreteDarEsSalaam() {
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Factory-controlled mix design for consistency</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Washed sand for higher compressive strength</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Computer batching eliminates human error</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Slump and temperature tested every load</li>
+                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Confirm slump and temperature testing requirements</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Pump-friendly mix for multi-storey placement</li>
                 </ul>
               </div>
@@ -142,7 +142,7 @@ export default function C30ConcreteDarEsSalaam() {
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> 10–50 m³: Standard rate</li>
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> 50–100 m³: Discounted rate</li>
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> 100+ m³: Volume pricing</li>
-                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Direct-from-plant pricing — no middlemen</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Confirm mix specification and delivered price</li>
                   </ul>
                 </div>
               </div>

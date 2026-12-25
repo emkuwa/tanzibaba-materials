@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import AnimatedCounter from '@/components/AnimatedCounter';
 import { concreteGrades, fmtPrice } from '@/data/locations';
 import { catalogue } from '@/data/productCatalogue';
 import { homeFaqs } from '@/data/homeFaq';
@@ -25,7 +24,7 @@ const equipmentList = [
 ];
 
 const materials = [
-  { icon: Truck, title: 'Ready Mix Concrete', desc: 'Grades C10 to C50 with washed sand technology.', href: '/ready-mix-concrete-dar-es-salaam', image: '/images/new/ready-mix-concrete.webp' },
+  { icon: Truck, title: 'Ready Mix Concrete', desc: 'Grades and mix requirements subject to specification and availability.', href: '/ready-mix-concrete-dar-es-salaam', image: '/images/new/ready-mix-concrete.webp' },
   { icon: Mountain, title: 'Aggregates', desc: 'Crushed stone, gravel and sand for all applications.', href: '/aggregates-supplier-dar-es-salaam', image: '/images/new/aggregates.webp' },
   { icon: Square, title: 'Concrete Blocks', desc: 'Hollow and solid blocks for walls and foundations.', href: '/blocks-supplier-dar-es-salaam', image: '/images/new/hollow-blocks.webp' },
   { icon: Package, title: 'Paving Blocks', desc: 'Interlocking blocks for driveways and walkways.', href: '/paving-blocks-dar-es-salaam', image: '/images/new/paving-blocks.png' },
@@ -35,7 +34,7 @@ const materials = [
 
 const servicesList = [
   { title: 'Building Materials', desc: 'Premium concrete, aggregates, blocks and civil works materials.', image: '/images/new/ready-mix-concrete.webp', href: '/ready-mix-concrete-dar-es-salaam' },
-  { title: 'Ready Mix Concrete', desc: 'Computer-batched concrete delivered fresh to your site.', image: '/images/new/concrete-pump.webp', href: '/ready-mix-concrete-dar-es-salaam' },
+  { title: 'Ready Mix Concrete', desc: 'Ready-mix concrete enquiries based on grade, volume and delivery requirements.', image: '/images/new/concrete-pump.webp', href: '/ready-mix-concrete-dar-es-salaam' },
   { title: 'Aggregates', desc: 'Quality crushed stone, gravel, sand and road base materials.', image: '/images/new/aggregates.webp', href: '/aggregates-supplier-dar-es-salaam' },
   { title: 'Equipment Hire', desc: 'Excavators, bulldozers, cranes and heavy machinery for hire.', image: '/images/equipment/excavator-hire-tanzania.webp', href: '/equipment' },
   { title: 'Truck Hire', desc: 'Dump trucks, lowbed trailers and transport for your materials.', image: '/images/equipment/dump-truck-hire-tanzania.webp', href: '/equipment' },
@@ -52,12 +51,12 @@ const industries = [
 ];
 
 const whyUs = [
-  { icon: Award, title: 'Premium Concrete Quality', desc: 'Engineered for consistency and superior strength across all grades from C10 to C50.' },
-  { icon: Droplets, title: 'Washed Sand Technology', desc: 'Advanced sand washing removes impurities for stronger, more durable concrete.' },
-  { icon: Shield, title: 'Laboratory Tested', desc: 'Every batch verified through laboratory testing to ensure consistent quality.' },
-  { icon: Truck, title: 'Reliable Supply Network', desc: 'Modern fleet and strategic plants ensure on-time delivery across Tanzania.' },
-  { icon: HeadphonesIcon, title: '24/7 Customer Support', desc: 'Dedicated support team ready to help with orders, delivery and inquiries.' },
-  { icon: HardHat, title: 'Industry Expertise', desc: 'Decades of experience serving commercial, industrial and infrastructure projects.' },
+  { icon: Award, title: 'Specification-led Supply', desc: 'Request materials against the engineer-approved specification or BOQ.' },
+  { icon: Droplets, title: 'Compare Material Options', desc: 'Confirm the required aggregate grading, concrete mix or product dimensions before ordering.' },
+  { icon: Shield, title: 'Documentation Requests', desc: 'Specify any batch records, test results or compliance documents needed with your quotation.' },
+  { icon: Truck, title: 'Delivery Planning', desc: 'Confirm the site location, access, unloading and delivery schedule with your quotation.' },
+  { icon: HeadphonesIcon, title: 'WhatsApp Enquiries', desc: 'Share quantities and project requirements directly with the team.' },
+  { icon: HardHat, title: 'Project Procurement', desc: 'Request a coordinated quotation for materials and equipment based on your project requirements.' },
 ];
 
 const productOptions = [
@@ -67,11 +66,6 @@ const productOptions = [
 const locationOptions = [
   'Dar es Salaam', 'Zanzibar', 'Dodoma', 'Arusha', 'Mwanza', 'Other'
 ];
-
-// TODO (data requirement): verify the counters below against real business
-// records (active SKUs, equipment categories, contracted suppliers) in
-// src/app/_components/HomeClient.tsx — current figures are marketing
-// placeholders carried over from the previous homepage.
 
 export default function HomeClient() {
   const [showQuote, setShowQuote] = useState(false);
@@ -114,7 +108,7 @@ export default function HomeClient() {
               <p className="text-base sm:text-lg text-gray-400 leading-relaxed mb-8 max-w-xl">
                 Tanzibaba supplies ready-mix concrete in grades C10 to C50, aggregates, blocks and heavy equipment across Dar es Salaam, Zanzibar and Dodoma. Use our concrete calculator for a delivery-based estimate; VAT and pump requirements are confirmed in your quotation.
               </p>
-              <p className="text-sm text-gray-500 mb-6">Get matched in under 2 minutes.</p>
+              <p className="text-sm text-gray-500 mb-6">Confirm availability and delivery before ordering.</p>
               <div className="flex flex-wrap gap-3">
                 <button onClick={() => setShowQuote(true)} className="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-brand-600/30 text-base">
                   Request Quote <ArrowRight className="w-4 h-4" />
@@ -136,34 +130,19 @@ export default function HomeClient() {
           </div>
         </section>
 
-        {/* STATISTICS */}
+        {/* Catalogue navigation — no unverified business metrics. */}
         <section className="py-12 md:py-16 bg-white border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-extrabold text-brand-600 mb-1">
-                  <AnimatedCounter end={150} suffix="+" />
-                </div>
-                <p className="text-sm md:text-base text-gray-600 font-medium">Construction Materials</p>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-extrabold text-brand-600 mb-1">
-                  <AnimatedCounter end={25} suffix="+" />
-                </div>
-                <p className="text-sm md:text-base text-gray-600 font-medium">Equipment Categories</p>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-extrabold text-brand-600 mb-1">
-                  <AnimatedCounter end={80} suffix="+" />
-                </div>
-                <p className="text-sm md:text-base text-gray-600 font-medium">Partner Suppliers</p>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl md:text-5xl font-extrabold text-brand-600 mb-1">
-                  <AnimatedCounter end={2} suffix="" />
-                </div>
-                <p className="text-sm md:text-base text-gray-600 font-medium">Tanzania &amp; Zanzibar</p>
-              </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center">
+              {[
+                { title: 'Materials', detail: 'Technical catalogue', href: '/products' },
+                { title: 'Equipment', detail: 'Equipment enquiries', href: '/equipment' },
+                { title: 'Projects', detail: 'Supply planning', href: '/projects' },
+                { title: 'Quotations', detail: 'Delivery & pricing', href: '/get-quote' },
+              ].map(item => <Link key={item.href} href={item.href} className="group">
+                <div className="text-xl md:text-3xl font-extrabold text-brand-600 mb-1 group-hover:underline">{item.title}</div>
+                <p className="text-sm md:text-base text-gray-600 font-medium">{item.detail}</p>
+              </Link>)}
             </div>
           </div>
         </section>
@@ -335,7 +314,7 @@ export default function HomeClient() {
                 <Award className="w-4 h-4" /> Why Choose Us
               </span>
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-gray-900 mb-3">Why Tanzibaba?</h2>
-              <p className="text-gray-500 max-w-2xl mx-auto text-sm md:text-base">Trusted by Tanzania&apos;s leading contractors and developers for premium materials and equipment.</p>
+              <p className="text-gray-500 max-w-2xl mx-auto text-sm md:text-base">Review specifications, delivery requirements and quotation options for your project.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {whyUs.map(w => (
@@ -456,7 +435,7 @@ export default function HomeClient() {
               <button onClick={handleQuickQuote} className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 mt-2 text-base">
                 <MessageCircle className="w-5 h-5" /> Get WhatsApp Estimate
               </button>
-              <p className="text-xs text-gray-400 text-center">We&apos;ll respond with a quote within minutes</p>
+              <p className="text-xs text-gray-400 text-center">Send your request in WhatsApp to confirm pricing.</p>
             </div>
           </div>
         </div>

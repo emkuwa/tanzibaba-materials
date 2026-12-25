@@ -51,7 +51,7 @@ export default function ReadyMixConcreteKigamboni() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-300">Supply in Kigamboni District</span>
               </h1>
               <p className="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8">
-                Tanzibaba supplies premium ready-mix concrete across Kigamboni district — including Kigamboni town, Vijibweni, Somangila, Tungi, Kisarawe II, and Mjimwema. As one of Dar es Salaam&apos;s fastest-growing districts, Kigamboni deserves a concrete supplier that can keep pace with its development. Our production capacity and logistics network ensure fresh, high-quality concrete delivered on time.
+                Tanzibaba supplies premium ready-mix concrete across Kigamboni district — including Kigamboni town, Vijibweni, Somangila, Tungi, Kisarawe II, and Mjimwema. As one of Dar es Salaam&apos;s fastest-growing districts, Kigamboni deserves a concrete supplier that can keep pace with its development. Confirm the required concrete grade, volume, dispatch schedule and project access in your quotation.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a href="/#quick-price" className="group inline-flex items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition-all shadow-2xl shadow-brand-600/40">

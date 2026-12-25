@@ -99,7 +99,7 @@ export default function C25ConcreteDarEsSalaam() {
                 <ul className="space-y-2 text-sm text-gray-600">
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Washed sand technology for stronger concrete</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Computer-controlled batching for consistency</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Slump-tested every load</li>
+                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Confirm slump testing requirements</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Competitive pricing with VAT included</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Fast delivery across Dar es Salaam</li>
                 </ul>
@@ -139,7 +139,7 @@ export default function C25ConcreteDarEsSalaam() {
                 <div className="bg-gray-50 rounded-xl p-5">
                   <h3 className="font-bold text-gray-900 mb-3">Why Our Pricing Is Competitive</h3>
                   <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Direct from our own production facilities — no middlemen</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Confirm mix specification and delivered price</li>
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Volume discounts for larger orders (50+ m³)</li>
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Consistent mix design — no waste from overordering</li>
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" /> Transparent breakdown — see exactly what you pay for</li>

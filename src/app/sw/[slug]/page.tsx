@@ -100,9 +100,9 @@ function SwahiliMaterialsContent({ slug, parsed }: { slug: string; parsed: NonNu
 
   const faqs = [
     { q: `Je, mnauza ${swData?.title.toLowerCase() || 'materials'} ${locName}?`, a: `Ndiyo, tunauza ${swData?.title.toLowerCase() || 'materials'} ${locName}. Wasiliana nasi kwa WhatsApp au tumia online quote tool kupata bei na delivery schedule.` },
-    { q: `Ni aina gani za ${swData?.title.toLowerCase() || 'materials'} mnatoa?`, a: `Tunatoa aina zote za ${swData?.title.toLowerCase() || 'materials'} — kutoka kwa miradi midogo ya nyumba mpaka miradi mikubwa ya biashara na miundombinu. Quality materials guaranteed.` },
+    { q: `Ni aina gani za ${swData?.title.toLowerCase() || 'materials'} mnatoa?`, a: `Tunatoa aina zote za ${swData?.title.toLowerCase() || 'materials'} — kutoka kwa miradi midogo ya nyumba mpaka miradi mikubwa ya biashara na miundombinu. Thibitisha vipimo na upatikanaji kwa quotation.` },
     { q: `Je, mnatoa delivery ${locName}?`, a: `Ndiyo, tunatoa delivery ${locName} na maeneo ya jirani. Piga WhatsApp au tumia online tool kupanga delivery schedule.` },
-    { q: 'Je, bei zenu zinajumuisha VAT?', a: 'Ndiyo, bei zote tunazotoa zinajumuisha 18% VAT. Hakuna hidden charges. Bei transparent kabisa.' },
+    { q: 'Je, bei zenu zinajumuisha VAT?', a: 'Thibitisha VAT, gharama za usafiri na jumla ya bei kwenye quotation.' },
     { q: 'Ninawezaje kupata quote?', a: 'Tumia online Quick Price tool kwa instant estimate, au WhatsApp nasi kwa +255716002790. Tutakupa quotation detailed ndani ya muda mfupi.' },
   ];
 
@@ -118,7 +118,7 @@ function SwahiliMaterialsContent({ slug, parsed }: { slug: string; parsed: NonNu
               { title: 'Quality Materials', text: `Materials zetu zinatoka kwa quality-controlled production. Unapata consistency na strength kwa kila order.` },
               { title: `Delivery ${locName}`, text: `Tunatoa delivery ${locName} na maeneo ya jirani. Panga delivery schedule na team yetu.` },
               { title: 'Flexible Volumes', text: 'Tunauza kwa quantity yoyote — kutoka kwa miradi midogo ya nyumba mpaka commercial projects kubwa.' },
-              { title: 'Direct Pricing', text: 'Hakuna middlemen, hakuna markups. Bei yetu ni direct kutoka kwa producer kwako. All quotes include VAT.' },
+              { title: 'Direct Pricing', text: 'Omba bei ya vifaa, usafiri, VAT na masharti ya delivery kwenye quotation.' },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-4">
                 <CheckCircle className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
@@ -168,7 +168,7 @@ function SwahiliConstructionContent({ slug, parsed }: { slug: string; parsed: No
 
   const fbContent = [
     { title: 'Quality Construction', text: 'Tunafanya construction kwa quality standard za juu. Timu yetu ina uzoefu wa miradi mingi Tanzania na East Africa.' },
-    { title: 'Project Management', text: 'Tunasimamia project yako kutoka planning mpaka handover. On time, on budget, na quality guaranteed.' },
+    { title: 'Project Management', text: 'Tunasimamia project yako kutoka planning mpaka handover. Uwezo, ratiba, gharama na nyaraka zithibitishwe kwa mradi husika.' },
     { title: 'Safety First', text: 'Safety ni priority. Tunafuata strict safety standards kwenye kila project — big au small.' },
     { title: `Available ${locName}`, text: `Tunafanya kazi ${locName} na maeneo mengine Tanzania na East Africa. Submit project yako kwa qualification.` },
   ];

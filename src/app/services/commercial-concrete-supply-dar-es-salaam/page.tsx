@@ -75,7 +75,7 @@ export default function CommercialConcreteSupplyDarEsSalaam() {
             <p className="section-sub text-center mb-10">We have the capacity and expertise to handle concrete supply for Dar es Salaam&apos;s most demanding commercial developments.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               {[
-                { icon: Store, title: 'Shopping Complexes', desc: 'Large-format retail centres require high-volume, consistent concrete supply for foundations, floor slabs, columns, and parking structures. Our production capacity can sustain the high throughput these projects demand.' },
+                { icon: Store, title: 'Shopping Complexes', desc: 'Large-format retail centres require high-volume, consistent concrete supply for foundations, floor slabs, columns, and parking structures. Confirm the required pour rate, supply capacity and delivery schedule before ordering.' },
                 { icon: Building, title: 'Office Buildings', desc: 'From low-rise corporate offices to high-rise commercial towers, we supply C30, C35, and custom-grade concrete with pump-friendly mixes for efficient multi-storey construction.' },
                 { icon: Building, title: 'Hotels & Resorts', desc: 'Hospitality projects across Dar es Salaam and the coast require high-quality finishes and structural integrity. Our washed sand concrete delivers both strength and surface quality.' },
                 { icon: Warehouse, title: 'Industrial Facilities', desc: 'Warehouses, factories, and industrial plants need heavy-duty concrete for floor slabs capable of supporting machinery and heavy loads. We supply C35–C50 grades for these applications.' },

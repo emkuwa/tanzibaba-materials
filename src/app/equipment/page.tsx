@@ -44,7 +44,7 @@ const faqs = [
   { q: 'Are the equipment suppliers verified?', a: 'Yes, all equipment owners, dealers and suppliers on the Tanzibaba network are verified for credibility. We check machine condition, ownership documentation and reputation before listing.' },
   { q: 'Do you provide trained operators?', a: 'Yes, trained and experienced operators are available for all equipment categories. Self-drive options are also available with reduced rates if you have your own certified operator.' },
   { q: 'How is equipment delivered to my site?', a: 'We deliver equipment directly to your construction site using our lowbed trailers and transport fleet. Delivery is available across Dar es Salaam, Zanzibar, Dodoma, Arusha, Mwanza and other regions in Tanzania.' },
-  { q: 'How do I get started?', a: 'Contact us via WhatsApp or phone with the equipment you need and your preferred acquisition model — rent, buy or rent-to-own. Our team will respond within minutes with options and pricing.' },
+  { q: 'How do I get started?', a: 'Contact us via WhatsApp or phone with the equipment you need and your preferred acquisition model — rent, buy or rent-to-own. Request equipment options and pricing for your project.' },
 ];
 
 export default function EquipmentHub() {
@@ -184,7 +184,7 @@ export default function EquipmentHub() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Get Equipment for Your Project</h2>
-              <p className="text-gray-500 text-sm md:text-base">Tell us what equipment you need and your preferred acquisition model. We&apos;ll respond within minutes.</p>
+              <p className="text-gray-500 text-sm md:text-base">Tell us what equipment you need and your preferred acquisition model. Confirm availability and pricing with the team.</p>
             </div>
             <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 md:p-8">
               <div className="flex flex-col items-center text-center">

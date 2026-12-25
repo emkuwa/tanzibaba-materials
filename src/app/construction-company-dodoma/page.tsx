@@ -9,7 +9,7 @@ const siteUrl = 'https://materials.tanzibaba.com';
 
 export const metadata: Metadata = {
   title: 'Construction Company Dodoma — Mkandarasi & Government Projects | Tanzibaba',
-  description: 'Premier construction company in Dodoma, Tanzania\'s capital. Commercial, government and infrastructure projects. Class 1 contractor. Preferred project value from USD 2M+.',
+  description: 'Premier construction company in Dodoma, Tanzania\'s capital. Commercial, government and infrastructure projects. Project scope and required contractor credentials confirmed per enquiry.',
   keywords: ['construction company Dodoma', 'building contractor Dodoma', 'construction Dodoma Tanzania', 'government projects Dodoma', 'commercial construction Dodoma', 'civil engineering Dodoma', 'mkandarasi Dodoma', 'kampuni ya ujenzi Dodoma', 'ujenzi wa majengo Dodoma', 'contractor Dodoma'],
   alternates: { canonical: `${siteUrl}/construction-company-dodoma` },
   openGraph: {
@@ -154,7 +154,7 @@ export default function DodomaPage() {
             </div>
             <div className="space-y-4">
               {[
-                { q: 'What construction services does Tanzibaba offer in Dodoma?', a: 'Tanzibaba offers commercial buildings, government projects, infrastructure development, institutional buildings, industrial facilities and residential projects in Dodoma. We are a Class 1 contractor with primary operations in Dar es Salaam, Zanzibar and Dodoma.' },
+                { q: 'What construction services does Tanzibaba offer in Dodoma?', a: 'Tanzibaba offers commercial buildings, government projects, infrastructure development, institutional buildings, industrial facilities and residential projects in Dodoma. Confirm project scope and applicable contractor credentials before engagement.' },
                 { q: 'Do you handle government construction projects in Dodoma?', a: 'Yes, we are experienced in delivering government construction projects in Dodoma including administrative offices, public facilities, government housing and civic infrastructure. We provide documentation and compliance with government procurement requirements.' },
                 { q: 'What is the minimum project value for Tanzibaba in Dodoma?', a: 'Our preferred project value is from USD 2M+ for construction projects in Dodoma. However, we may consider smaller projects on a case-by-case basis. Contact us to discuss your project.' },
                 { q: 'Do you provide construction materials supply in Dodoma?', a: 'Yes, we supply ready-mix concrete, aggregates, blocks, paving blocks and culvert pipes for construction projects in Dodoma. Our materials division supports both our construction projects and third-party contractors.' },
@@ -200,7 +200,7 @@ export default function DodomaPage() {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: [
-          { '@type': 'Question', name: 'What construction services does Tanzibaba offer in Dodoma?', acceptedAnswer: { '@type': 'Answer', text: 'Tanzibaba offers commercial buildings, government projects, infrastructure development, institutional buildings, industrial facilities and residential projects in Dodoma. We are a Class 1 contractor.' } },
+          { '@type': 'Question', name: 'What construction services does Tanzibaba offer in Dodoma?', acceptedAnswer: { '@type': 'Answer', text: 'Tanzibaba offers commercial buildings, government projects, infrastructure development, institutional buildings, industrial facilities and residential projects in Dodoma. Confirm project scope and applicable contractor credentials before engagement.' } },
           { '@type': 'Question', name: 'Do you handle government construction projects in Dodoma?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, we are experienced in delivering government construction projects in Dodoma including administrative offices, public facilities and civic infrastructure.' } },
           { '@type': 'Question', name: 'What is the minimum project value for Tanzibaba in Dodoma?', acceptedAnswer: { '@type': 'Answer', text: 'Our preferred project value is from USD 2M+ for construction projects in Dodoma. Contact us to discuss your project.' } },
           { '@type': 'Question', name: 'Do you provide construction materials supply in Dodoma?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, we supply ready-mix concrete, aggregates, blocks, paving blocks and culvert pipes for construction projects in Dodoma.' } },

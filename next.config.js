@@ -52,11 +52,13 @@ const legacyReadyMixWards = [
 
 const nextConfig = {
   async redirects() {
-    return legacyReadyMixWards.map(ward => ({
+    return [...legacyReadyMixWards.map(ward => ({
       source: '/ready-mix-concrete-' + ward,
       destination: '/ready-mix-concrete-dar-es-salaam',
       permanent: false,
-    }));
+    })), ...['hotel-verde-zanzibar','viva-towers','vijana-towers'].map(slug => ({
+      source: '/projects/' + slug, destination: '/projects', permanent: false,
+    }))];
   },
   images: {
     formats: ['image/webp', 'image/avif'],

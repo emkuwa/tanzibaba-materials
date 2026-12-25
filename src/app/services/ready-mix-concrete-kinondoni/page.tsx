@@ -103,7 +103,7 @@ export default function ReadyMixConcreteKinondoni() {
                 <CheckCircle className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-bold text-gray-900">C10 to C50 Grades Available</h3>
-                  <p className="text-sm text-gray-600">Whatever your project requires, from C10 blinding concrete to C50 high-performance structural mixes, we deliver it to your Kinondoni site. Our quality control processes ensure every load meets specification.</p>
+                  <p className="text-sm text-gray-600">Whatever your project requires, from C10 blinding concrete to C50 high-performance structural mixes, we deliver it to your Kinondoni site. Confirm the approved mix and documentation before ordering.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4 bg-white rounded-xl p-5 border border-gray-100">

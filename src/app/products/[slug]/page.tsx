@@ -38,7 +38,7 @@ export default function ProductPage({params}:{params:{slug:string}}) {
     </div></section>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 grid lg:grid-cols-[1.4fr_1fr] gap-8 items-start">
       <div className="space-y-8">
-        <figure><div className="relative aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden"><Image src={catalogueImage(p)} alt={p.imageAlt} fill sizes="(max-width: 1024px) 100vw, 60vw" priority className={p.slug.startsWith('concrete-') ? 'object-contain' : 'object-cover'}/></div><figcaption className="text-xs text-gray-500 mt-2">{catalogueImageNotice}</figcaption></figure>
+        <figure><div className="relative aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden"><Image src={catalogueImage(p)} alt={p.imageAlt} fill sizes="(max-width: 1024px) 100vw, 60vw" priority className="object-cover"/></div><figcaption className="text-xs text-gray-500 mt-2">{catalogueImageNotice}</figcaption></figure>
         <section><h2 className="text-2xl font-bold text-gray-900 mb-3">Technical specifications</h2><dl className="border border-gray-200 rounded-xl overflow-hidden divide-y divide-gray-200">
           {p.specs.map(([label,value])=><div key={label} className="grid sm:grid-cols-[1fr_1.7fr] gap-1 sm:gap-4 p-4 odd:bg-gray-50"><dt className="font-semibold text-gray-800">{label}</dt><dd className="text-gray-700">{value}</dd></div>)}
         </dl><p className="text-sm text-gray-600 mt-3">{catalogueNotice}</p></section>

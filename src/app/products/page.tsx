@@ -25,7 +25,7 @@ export default function ProductsPage() {
       <p className="text-sm text-gray-500">{catalogueImageNotice}</p>
       {catalogueGroups.map(group=><section key={group}><h2 className="text-2xl font-bold text-gray-900 mb-4">{group}</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {catalogue.filter(p=>p.group===group).map(p=><Link className="group flex flex-col overflow-hidden border border-gray-200 rounded-xl bg-white hover:border-brand-500 hover:shadow-md transition-all" key={p.slug} href={`/products/${p.slug}`}>
-          <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden"><Image src={catalogueImage(p)} alt={p.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className={`${p.slug.startsWith('concrete-') ? 'object-contain' : 'object-cover'} transition-transform duration-300 group-hover:scale-[1.03]`}/></div>
+          <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden"><Image src={catalogueImage(p)} alt={p.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"/></div>
           <div className="flex flex-1 flex-col p-5"><h3 className="font-bold text-lg text-gray-900">{p.name}</h3><p className="text-sm text-gray-600 mt-2 mb-4 flex-1">{p.description}</p>
           <span className="text-brand-600 font-semibold text-sm flex items-center gap-2">Specifications & quotation <ArrowRight className="w-4 h-4"/></span></div>
         </Link>)}

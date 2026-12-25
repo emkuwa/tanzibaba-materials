@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Paving Blocks Zanzibar | Interlocking Pavers | Tanzibaba',
   description: 'Quality paving blocks and interlocking pavers for construction projects across Zanzibar. Driveways, walkways, parking areas and landscaping developments.',
   keywords: ['paving blocks Zanzibar', 'interlocking pavers Zanzibar', 'driveway pavers Zanzibar', 'walkway blocks Zanzibar'],
-  alternates: { canonical: `${siteUrl}/paving-blocks-zanzibar` },
+  alternates: { canonical: `${siteUrl}/paving-blocks-zanzibar`, languages: {en: `${siteUrl}/paving-blocks-zanzibar`,sw: `${siteUrl}/sw/paving-blocks-zanzibar`, 'x-default': `${siteUrl}/paving-blocks-zanzibar`} },
   openGraph: {
     title: 'Paving Blocks Zanzibar | Tanzibaba',
     description: 'Quality paving blocks and interlocking pavers for construction projects across Zanzibar.',

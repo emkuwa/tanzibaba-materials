@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Culvert Pipes Dodoma — Mifereji & Drainage | Tanzibaba',
   description: 'Quality precast concrete culvert pipes in Dodoma. Round pipes, box culverts and drainage systems for road construction and infrastructure projects. Delivery to Chamwino, Bahi, Kongwa and Mpwapwa.',
   keywords: ['culvert pipes Dodoma', 'precast concrete pipes Dodoma', 'drainage pipes Dodoma', 'infrastructure pipes Dodoma', 'mifereji Dodoma', 'box culverts Tanzania', 'drainage systems Dodoma', 'road culverts Dodoma', 'mabati ya mifereji'],
-  alternates: { canonical: `${siteUrl}/culvert-pipes-dodoma` },
+  alternates: { canonical: `${siteUrl}/culvert-pipes-dodoma`, languages: {en: `${siteUrl}/culvert-pipes-dodoma`, sw: `${siteUrl}/sw/mabomba-ya-zege-dodoma`, 'x-default': `${siteUrl}/culvert-pipes-dodoma`} },
   openGraph: {
     title: 'Culvert Pipes Dodoma — Mifereji & Drainage | Tanzibaba',
     description: 'Quality precast concrete culvert pipes in Dodoma. Round pipes, box culverts and drainage systems.',

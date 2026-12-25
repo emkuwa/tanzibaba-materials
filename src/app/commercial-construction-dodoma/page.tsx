@@ -9,7 +9,7 @@ const siteUrl = 'https://materials.tanzibaba.com';
 
 export const metadata: Metadata = {
   title: 'Commercial Construction Dodoma — Ofisi & Biashara | Tanzibaba',
-  description: 'Commercial construction contractor in Dodoma. Office complexes, retail centers, government buildings and mixed-use developments. Class 1 contractor. Preferred project value from USD 2M+.',
+  description: 'Commercial construction contractor in Dodoma. Office complexes, retail centers, government buildings and mixed-use developments. Scope and contractor credentials are confirmed per enquiry.',
   keywords: ['commercial construction Dodoma', 'construction company Dodoma', 'building contractor Dodoma', 'government construction Dodoma', 'office construction Dodoma', 'ujenzi wa biashara Dodoma', 'majengo ya ofisi Dodoma', 'commercial contractor Tanzania'],
   alternates: { canonical: `${siteUrl}/commercial-construction-dodoma` },
   openGraph: {
@@ -126,7 +126,7 @@ export default function CommercialDodomaPage() {
             </div>
             <div className="space-y-4">
               {[
-                { q: 'What commercial construction projects do you handle in Dodoma?', a: 'We handle office complexes, retail centers, government buildings, hotels, mixed-use developments and commercial infrastructure projects in Dodoma. Our Class 1 contractor capabilities ensure international standards.' },
+                { q: 'What commercial construction projects do you handle in Dodoma?', a: 'We handle office complexes, retail centers, government buildings, hotels, mixed-use developments and commercial infrastructure projects in Dodoma. Confirm project scope and contractor credentials before engagement.' },
                 { q: 'Do you build government facilities in Dodoma?', a: 'Yes, we are experienced in constructing government buildings, administrative offices, public facilities and civic infrastructure in Dodoma. We work with government procurement requirements and specifications.' },
                 { q: 'What is the minimum project size for commercial construction in Dodoma?', a: 'Our preferred project value is from USD 2M+ for commercial construction projects in Dodoma. Contact us to discuss your specific project requirements.' },
                 { q: 'How long does commercial construction take in Dodoma?', a: 'Timeline varies by project scope. Office complexes typically take 12-18 months, retail centers 10-14 months, and government buildings 12-24 months. We provide detailed schedules during proposal stage.' },

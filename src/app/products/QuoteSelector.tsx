@@ -3,6 +3,7 @@ import { useState, useRef, useEffect, type FormEvent } from 'react';
 import { MessageCircle } from 'lucide-react';
 import type { CatalogueProduct } from '@/data/productCatalogue';
 import { trackEvent } from '@/lib/analytics/events';
+import { availability, business } from '@/data/businessFacts';
 
 export default function QuoteSelector({ product }: {product: CatalogueProduct}) {
   const [values,setValues] = useState<Record<string,string>>({});
@@ -41,20 +42,20 @@ export default function QuoteSelector({ product }: {product: CatalogueProduct}) 
       const pressure = o.label==='Pressure class' && product.pressureBySize;
       const options = pressure ? product.pressureBySize?.[values['Outside diameter']] || [] : o.values;
       return <label key={o.label} className="block text-sm font-medium text-gray-700">{o.label}
-        <select required disabled={Boolean(pressure && !values['Outside diameter'])} className={inputStyle+' mt-1'} value={values[o.label]||''} onChange={e=>setValues(prev=>({...prev,[o.label]:e.target.value,...(o.label==='Outside diameter' && product.pressureBySize ? {'Pressure class':''}: {})}))}>
+        <select required disabled={Boolean(pressure && !values['Outside diameter'])} className={inputStyle+' mt-1'} name={o.label} value={values[o.label]||''} onChange={e=>setValues(prev=>({...prev,[o.label]:e.target.value,...(o.label==='Outside diameter' && product.pressureBySize ? {'Pressure class':''}: {})}))}>
           <option value="">{pressure && !values['Outside diameter'] ? 'Select diameter first' : 'Select option'}</option>
           {options.map(v=><option key={v}>{v}</option>)}
         </select>
       </label>;
     })}
     <div className="grid grid-cols-2 gap-3">
-      <label className="text-sm font-medium text-gray-700">Quantity<input required type="number" min="0.001" step="any" value={quantity} onChange={e=>setQuantity(e.target.value)} className={inputStyle+' mt-1'}/></label>
-      <label className="text-sm font-medium text-gray-700">Unit<select value={unit} onChange={e=>setUnit(e.target.value)} className={inputStyle+' mt-1'}>{product.units.map(u=><option key={u}>{u}</option>)}</select></label>
+      <label className="text-sm font-medium text-gray-700">Quantity<input name="quantity" required type="number" min="0.001" step="any" value={quantity} onChange={e=>setQuantity(e.target.value)} className={inputStyle+' mt-1'}/></label>
+      <label className="text-sm font-medium text-gray-700">Unit<select name="unit" value={unit} onChange={e=>setUnit(e.target.value)} className={inputStyle+' mt-1'}>{product.units.map(u=><option key={u}>{u}</option>)}</select></label>
     </div>
-    <label className="block text-sm font-medium text-gray-700">Delivery location / site<input required maxLength={180} value={location} onChange={e=>setLocation(e.target.value)} placeholder="Town, district or project site" className={inputStyle+' mt-1'}/></label>
-    <label className="block text-sm font-medium text-gray-700">Required date (optional)<input type="date" value={date} onChange={e=>setDate(e.target.value)} className={inputStyle+' mt-1'}/></label>
-    <label className="block text-sm font-medium text-gray-700">Technical details (optional)<textarea maxLength={1000} rows={3} value={details} onChange={e=>setDetails(e.target.value)} placeholder={product.confirmation} className={inputStyle+' mt-1'}/></label>
+    <label className="block text-sm font-medium text-gray-700">Delivery location / site<input name="deliveryLocation" required maxLength={180} value={location} onChange={e=>setLocation(e.target.value)} placeholder="Town, district or project site" className={inputStyle+' mt-1'}/></label>
+    <label className="block text-sm font-medium text-gray-700">Required date (optional)<input name="requiredDate" type="date" value={date} onChange={e=>setDate(e.target.value)} className={inputStyle+' mt-1'}/></label>
+    <label className="block text-sm font-medium text-gray-700">Technical details (optional)<textarea name="technicalDetails" maxLength={1000} rows={3} value={details} onChange={e=>setDetails(e.target.value)} placeholder={product.confirmation} className={inputStyle+' mt-1'}/></label>
     <button className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 hover:bg-green-800 text-white px-4 py-3 font-semibold" type="submit"><MessageCircle className="w-5 h-5"/> Request quote on WhatsApp</button>
-    <p className="text-xs text-gray-500">Opens WhatsApp with your specification. Send the message there to complete the enquiry.</p>
+    <p className="text-xs text-gray-500">Opens WhatsApp with your specification. Send the message there to complete the enquiry.</p><p className="text-xs text-gray-500">{availability}</p><p className="text-xs text-gray-600">Alternatively <a className="underline" href={business.whatsapp}>contact Tanzibaba on WhatsApp</a> with the product, specification, quantity and delivery site.</p>
   </form>;
 }

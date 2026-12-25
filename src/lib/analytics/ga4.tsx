@@ -16,6 +16,7 @@
 
 import { useEffect } from 'react';
 import { trackAIReferral } from './events';
+import { attributionParams } from './attribution';
 
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID || '';
 
@@ -27,7 +28,14 @@ export function GA4Provider({ children }: { children: React.ReactNode }) {
     }
 
     // Track AI answer-engine referrals once per session (measurable attribution only)
-    trackAIReferral();
+    attributionParams(); // retain the initial visit before a later client navigation
+    let tries = 0;
+    const referralTimer = window.setInterval(() => {
+      if (typeof window.gtag === 'function' || ++tries >= 30) {
+        window.clearInterval(referralTimer);
+        if (typeof window.gtag === 'function') trackAIReferral();
+      }
+    }, 100);
 
     // Track page visibility changes (engagement signal)
     const handleVisibility = () => {
@@ -40,7 +48,7 @@ export function GA4Provider({ children }: { children: React.ReactNode }) {
     };
 
     document.addEventListener('visibilitychange', handleVisibility);
-    return () => document.removeEventListener('visibilitychange', handleVisibility);
+    return () => { window.clearInterval(referralTimer); document.removeEventListener('visibilitychange', handleVisibility); };
   }, []);
 
   return <>{children}</>;

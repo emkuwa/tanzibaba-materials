@@ -1,56 +1,13 @@
-import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import { NextResponse } from 'next/server';
 
-const LEADS_FILE = path.join(process.cwd(), 'data', 'leads.json');
-
-function ensureDataDir() {
-  const dir = path.dirname(LEADS_FILE);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-  if (!fs.existsSync(LEADS_FILE)) {
-    fs.writeFileSync(LEADS_FILE, '[]');
-  }
+// Local serverless filesystem is not a durable or authorized CRM.
+// Keep the endpoint fail-closed until a durable, consent-aware integration
+// is configured. The current website sends enquiries via user-confirmed WhatsApp.
+export async function POST() {
+  return NextResponse.json({ success: false, error: 'Lead storage is not configured. Please send your enquiry via WhatsApp.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
 }
 
-function readLeads() {
-  ensureDataDir();
-  const raw = fs.readFileSync(LEADS_FILE, 'utf-8');
-  return JSON.parse(raw);
-}
-
-function writeLeads(leads: unknown[]) {
-  ensureDataDir();
-  fs.writeFileSync(LEADS_FILE, JSON.stringify(leads, null, 2));
-}
-
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const lead = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      ...body,
-      createdAt: new Date().toISOString(),
-    };
-
-    const leads = readLeads();
-    leads.push(lead);
-    writeLeads(leads);
-
-    console.log('[Lead Captured]', JSON.stringify(lead, null, 2));
-
-    return NextResponse.json({ success: true, id: lead.id });
-  } catch {
-    return NextResponse.json({ success: false, error: 'Invalid request' }, { status: 400 });
-  }
-}
-
+// Leads contain private contact information; never publicly list records.
 export async function GET() {
-  try {
-    const leads = readLeads();
-    return NextResponse.json({ leads, count: leads.length });
-  } catch {
-    return NextResponse.json({ leads: [], count: 0 });
-  }
+  return NextResponse.json({ error: 'Method not allowed' }, { status: 405, headers: { Allow: 'POST', 'Cache-Control': 'no-store' } });
 }

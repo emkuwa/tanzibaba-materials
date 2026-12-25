@@ -96,7 +96,7 @@ export default function ReadyMixConcreteIlala() {
                 <CheckCircle className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-bold text-gray-900">Central Plant Location</h3>
-                  <p className="text-sm text-gray-600">Our production location is strategically positioned to serve Ilala efficiently. Whether your site is in Kariakoo&apos;s busy commercial zone or Pugu&apos;s developing residential areas, we deliver fresh concrete on time.</p>
+                  <p className="text-sm text-gray-600">Share your site address, access restrictions and pour schedule in Ilala so delivery can be confirmed.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4 bg-white rounded-xl p-5 border border-gray-100">

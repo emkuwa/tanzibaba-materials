@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Paving Blocks Dodoma — Interlocking Pavers & Kerbs | Tanzibaba',
   description: 'Quality paving blocks supplier in Dodoma. Interlocking pavers, driveway blocks, walkway tiles and kerbstones for residential and commercial projects. Delivery to Chamwino, Bahi, Kongwa and Mpwapwa.',
   keywords: ['paving blocks Dodoma', 'interlocking pavers Dodoma', 'driveway pavers Dodoma', 'walkway blocks Dodoma', 'paving blocks Tanzania', 'vya kupavisha Dodoma', 'blocks za mapazia', 'kerbstones Dodoma', 'landscaping materials Dodoma'],
-  alternates: { canonical: `${siteUrl}/paving-blocks-dodoma` },
+  alternates: { canonical: `${siteUrl}/paving-blocks-dodoma`, languages: {en: `${siteUrl}/paving-blocks-dodoma`, sw: `${siteUrl}/sw/paving-blocks-dodoma`, 'x-default': `${siteUrl}/paving-blocks-dodoma`} },
   openGraph: {
     title: 'Paving Blocks Dodoma — Interlocking Pavers & Kerbs | Tanzibaba',
     description: 'Quality paving blocks supplier in Dodoma. Interlocking pavers, driveway blocks and kerbstones.',

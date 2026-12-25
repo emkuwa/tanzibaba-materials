@@ -30,8 +30,8 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (cat) return { title: `${cat.name} — Guides & Resources | Tanzibaba`, description: cat.description, alternates: { canonical: `${siteUrl}/government/${slug}` } };
   if (slug === 'official-resources') return { title: 'Official Government Resources Tanzania | Tanzibaba', description: 'Directory of Tanzanian government authorities, ministries, regulatory bodies and official portals.', alternates: { canonical: `${siteUrl}/government/official-resources` } };
   if (checklist) return { title: `${checklist.title} | Tanzibaba`, description: checklist.description, alternates: { canonical: `${siteUrl}/government/${slug}` } };
-  if (catList) return { title: `${catList.name} — Guides | Tanzibaba`, description: catList.description };
-  return { title: 'Government Hub | Tanzibaba' };
+  if (catList) return { title: `${catList.name} — Guides | Tanzibaba`, description: catList.description, alternates: { canonical: `${siteUrl}/government/${slug}` } };
+  return { title: 'Government Hub | Tanzibaba', robots: { index: false, follow: false } };
 }
 
 function GovGuidePage({ page }: { page: typeof govPages[0] }) {

@@ -44,7 +44,7 @@ const faqs = [
   { q: 'Do you provide trained operators?', a: 'Yes, trained and experienced operators are available for all equipment categories. If you have your own certified operator, self-drive options are also available with reduced rates.' },
   { q: 'How is equipment delivered to my site?', a: 'We deliver equipment directly to your construction site using our lowbed trailers and transport fleet. Delivery is available across Dar es Salaam, Zanzibar, Dodoma, Arusha, Mwanza and other regions in Tanzania.' },
   { q: 'What if the equipment breaks down on site?', a: 'We provide 24/7 breakdown support. If any equipment develops a fault during the rental period, we will repair on-site or replace the machine promptly at no additional cost.' },
-  { q: 'How do I get a rental quote?', a: 'Request a quote through our website, call +255 716 002 790, or message us on WhatsApp. We respond within minutes during business hours with a detailed rental quotation.' },
+  { q: 'How do I get a rental quote?', a: 'Request a quote through our website, call +255 716 002 790, or message us on WhatsApp. Share your equipment requirements and location for a detailed rental quotation.' },
 ];
 
 export default function RentEquipment() {
@@ -143,7 +143,7 @@ export default function RentEquipment() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Request Equipment</h2>
-              <p className="text-gray-500 text-sm md:text-base">Tell us what equipment you need and we&apos;ll send you a rental quote within minutes.</p>
+              <p className="text-gray-500 text-sm md:text-base">Tell us what equipment you need and request a rental quotation.</p>
             </div>
             <div className="bg-gray-50 rounded-2xl border border-gray-200 p-6 md:p-8">
               <div className="flex flex-col items-center text-center">

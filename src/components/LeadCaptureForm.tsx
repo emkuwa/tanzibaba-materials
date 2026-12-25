@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackEvent } from '@/lib/analytics/events';
 import { Phone, MessageCircle, CheckCircle, X, Send, FileText } from 'lucide-react';
 
 interface LeadCaptureFormProps {
@@ -13,7 +14,7 @@ interface LeadCaptureFormProps {
 const WHATSAPP_NUMBER = '255716002790';
 
 export default function LeadCaptureForm({ product = '', location = '', quantity = '', onClose }: LeadCaptureFormProps) {
-  const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const [form, setForm] = useState({
     phone: '',
     whatsapp: '',
@@ -25,28 +26,8 @@ export default function LeadCaptureForm({ product = '', location = '', quantity 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const leadData = {
-      phone: form.phone,
-      whatsapp: form.whatsapp || form.phone,
-      product,
-      location,
-      quantity,
-      description: form.description,
-      timestamp: new Date().toISOString(),
-      source: 'website_lead_capture',
-    };
-
-    // Save to localStorage
-    const existingLeads = JSON.parse(localStorage.getItem('tanzibaba_leads') || '[]');
-    existingLeads.push(leadData);
-    localStorage.setItem('tanzibaba_leads', JSON.stringify(existingLeads));
-
-    // Try to send to API (fire and forget)
-    fetch('/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(leadData),
-    }).catch(() => {});
+    // The visitor must send the prepared message in WhatsApp. No local-file lead storage.
+    trackEvent('lead_whatsapp_intent', { method: 'whatsapp' });
 
     // Build WhatsApp message
     const parts = [
@@ -61,26 +42,20 @@ export default function LeadCaptureForm({ product = '', location = '', quantity 
     parts.push(`Phone: ${form.phone}`);
     if (form.whatsapp) parts.push(`WhatsApp: ${form.whatsapp}`);
 
-    const msg = parts.join('%0A');
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
-    setSubmitted(true);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(parts.join('\n'))}`;
+    setWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  if (submitted) {
+  if (whatsappUrl) {
     return (
       <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm text-center">
-        <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <CheckCircle className="w-8 h-8 text-green-600" />
-        </div>
-        <h3 className="text-xl font-bold text-gray-900 mb-2">Lead Captured & WhatsApp Opened</h3>
-        <p className="text-gray-500 text-sm max-w-md mx-auto mb-4">
-          Your details have been saved. WhatsApp has been opened with your inquiry — send the message to connect with our team.
-        </p>
-        {onClose && (
-          <button onClick={onClose} className="text-sm text-brand-600 hover:text-brand-700 font-semibold">
-            Close
-          </button>
-        )}
+        <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><CheckCircle className="w-8 h-8 text-green-600" /></div>
+        <h3 className="text-xl font-bold text-gray-900 mb-2">Your quotation message is ready</h3>
+        <p className="text-gray-500 text-sm max-w-md mx-auto mb-4">Send the prepared message in WhatsApp to submit your enquiry. It has not been submitted automatically.</p>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-green-600 text-white px-5 py-3 font-semibold"><MessageCircle className="w-4 h-4"/> Open WhatsApp</a>
+        <div className="mt-4"><button onClick={()=>setWhatsappUrl('')} className="text-sm text-brand-600 font-semibold">Edit enquiry</button>
+        {onClose && <button onClick={onClose} className="ml-4 text-sm text-brand-600 font-semibold">Close</button>}</div>
       </div>
     );
   }
@@ -94,7 +69,7 @@ export default function LeadCaptureForm({ product = '', location = '', quantity 
           </div>
           <div>
             <h3 className="font-bold text-gray-900 text-sm">Quick Price Estimate</h3>
-            <p className="text-xs text-gray-500">Fill in details — we respond within minutes</p>
+            <p className="text-xs text-gray-500">Fill in details for your quotation request</p>
           </div>
         </div>
         {onClose && (
@@ -161,7 +136,7 @@ export default function LeadCaptureForm({ product = '', location = '', quantity 
         </button>
 
         <p className="text-xs text-gray-400 text-center">
-          We will respond with a price estimate within minutes.
+          Send the prepared message in WhatsApp to request your estimate.
         </p>
       </div>
     </form>

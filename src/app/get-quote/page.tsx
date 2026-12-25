@@ -12,6 +12,7 @@ import {
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { api } from '@/lib/api';
+import { trackEvent } from '@/lib/analytics/events';
 import {
   projectTypes, gravelProjectTypes, projectStages, concreteClasses,
   concreteGradeOptions, gravelSizes, gravelQtyPresets,
@@ -270,7 +271,9 @@ export default function GetQuotePage() {
           gravelUnit: r.unit,
         }));
       }
+      trackEvent('quote_form_attempt', { product: productCategory || 'general' });
       const res = await api.quotes.request(body);
+      trackEvent('quote_form_success', { product: productCategory || 'general' });
       setQuote(res);
       if (accept && res.quote?.id) {
         await api.quotes.accept(res.quote.id);
@@ -973,7 +976,9 @@ export default function GetQuotePage() {
           <Link href="/" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-600 mb-2">
             <ArrowLeft className="w-4 h-4" /> Back
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Get Quick Price</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Get Quick Price</h1>
+          <p className="text-sm text-gray-600 mb-2">Estimate construction materials costs using your product, quantity, delivery location and project details. Confirm availability, VAT and final delivered price before ordering.</p>
+          <p className="text-sm mb-4"><Link className="text-brand-700 underline" href="/products">Technical catalogue and specification-based quotations</Link></p>
 
           <div className="flex items-center gap-1 mb-5">
             {Array.from({ length: totalSteps }).map((_, i) => (

@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export default function robots(): MetadataRoute.Robots {
   const siteUrl = 'https://materials.tanzibaba.com';
   // Private / non-indexable areas (app functionality, not content).
-  const disallowed = ['/admin/', '/dashboard/', '/supplier/', '/api/', '/quote/'];
+  const disallowed = ['/admin', '/dashboard', '/supplier', '/api/', '/quote/', '/login', '/register'];
   return {
     rules: [
       {
@@ -19,6 +19,11 @@ export default function robots(): MetadataRoute.Robots {
         'ChatGPT-User',
         'GPTBot',
         'ClaudeBot',
+        'Claude-Web',
+        'Claude-SearchBot',
+        'Claude-User',
+        'Googlebot',
+        'Google-Extended',
         'anthropic-ai',
         'PerplexityBot',
         'Applebot',

@@ -79,12 +79,12 @@ export default function ConcreteSupplierDarEsSalaam() {
               <div className="card text-center">
                 <div className="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><Truck className="w-7 h-7 text-brand-600" /></div>
                 <h3 className="font-bold text-gray-900 mb-2">Quality Controlled Production</h3>
-                <p className="text-sm text-gray-600">Our production coverage means shorter delivery distances, faster turnaround, and fresher concrete at your site.</p>
+                <p className="text-sm text-gray-600">Confirm dispatch location, route and expected delivery window for your site.</p>
               </div>
               <div className="card text-center">
                 <div className="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><Shield className="w-7 h-7 text-brand-600" /></div>
-                <h3 className="font-bold text-gray-900 mb-2">Quality Guaranteed</h3>
-                <p className="text-sm text-gray-600">Computer-controlled batching, regular slump tests, and compressive strength verification ensure every load meets specifications.</p>
+                <h3 className="font-bold text-gray-900 mb-2">Quality Documentation</h3>
+                <p className="text-sm text-gray-600">Request batch records, slump testing and compressive strength evidence appropriate to the approved concrete specification.</p>
               </div>
               <div className="card text-center">
                 <div className="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><Users className="w-7 h-7 text-brand-600" /></div>
@@ -187,21 +187,21 @@ export default function ConcreteSupplierDarEsSalaam() {
 
         <section className="py-16 px-4 bg-white">
           <div className="max-w-4xl mx-auto">
-            <h2 className="section-heading text-center mb-4">Why Direct From the Supplier Matters</h2>
-            <p className="section-sub text-center mb-10">When you choose Tanzibaba as your concrete supplier, you benefit from direct-from-plant pricing and full supply chain control.</p>
+            <h2 className="section-heading text-center mb-4">What to Confirm Before Ordering</h2>
+            <p className="section-sub text-center mb-10">Compare quotations on matching specifications, delivery requirements and technical documentation.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="flex items-start gap-4">
                 <CheckCircle className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-bold text-gray-900">No Broker Markups</h3>
-                  <p className="text-sm text-gray-600">We own and operate our production facilities. When you order from Tanzibaba, you pay the producer price — not a middleman&apos;s inflated rate. Our pricing is transparent with VAT included.</p>
+                  <p className="text-sm text-gray-600">Request a written quotation that identifies the specified material, delivery cost, VAT treatment and any additional services.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <CheckCircle className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-bold text-gray-900">Consistent Mix Quality</h3>
-                  <p className="text-sm text-gray-600">Because we control production from raw material selection to batching and delivery, we maintain consistent quality across every cubic metre we supply.</p>
+                  <p className="text-sm text-gray-600">Confirm the approved mix and testing requirements before ordering and check the agreed documentation at delivery.</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">

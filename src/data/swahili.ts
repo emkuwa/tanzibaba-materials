@@ -39,7 +39,7 @@ export const swahiliServiceMap: Record<string, { sw: string; title: string; desc
   'construction-company': {
     sw: 'kampuni-ya-ujenzi',
     title: 'Kampuni ya Ujenzi (Construction Company)',
-    desc: (loc) => `Tanzibaba ni kampuni ya ujenzi ${loc}. Tunafanya ujenzi wa majengo ya biashara, viwanda, barabara, na miradi ya serikali. Class 1 contractor — quality na reliability.`,
+    desc: (loc) => `Tanzibaba ni kampuni ya ujenzi ${loc}. Tunafanya ujenzi wa majengo ya biashara, viwanda, barabara, na miradi ya serikali. Tuma mahitaji ya mradi ili kuthibitisha uwezo na nyaraka zinazohitajika.`,
   },
   'commercial-construction': {
     sw: 'ujenzi-wa-majengo-ya-biashara',
@@ -65,7 +65,7 @@ export const swahiliSpecialPages: Record<string, SwahiliMapping> = {
     enSlug: 'government-projects-tanzania',
     title: 'Miradi ya Serikali Tanzania — Government Projects',
     h1: 'Miradi ya Serikali Tanzania',
-    desc: 'Tunafanya miradi ya serikali Tanzania — majengo ya umma, institutional facilities, na government infrastructure. Class 1 contractor kwa ajili ya miradi ya serikali.',
+    desc: 'Tunafanya miradi ya serikali Tanzania — majengo ya umma, institutional facilities, na government infrastructure. Uwezo na nyaraka zinazohitajika lazima zithibitishwe kwa mradi husika.',
   },
   'turnkey-construction-tanzania': {
     swSlug: 'ujenzi-kamili-tanzania',
@@ -162,6 +162,8 @@ export function parseSwahiliSlug(swSlug: string): {
 }
 
 export function getSwahiliServiceData(enSlug: string) {
+  const special = swahiliSpecialPages[enSlug];
+  if (special) return { sw: special.swSlug, title: special.h1, desc: () => special.desc };
   return swahiliServiceMap[enSlug] || null;
 }
 
@@ -174,7 +176,7 @@ export function getSwahiliSlug(enSlug: string): string | null {
   const eaMap: Record<string, string> = {
     'construction-company-east-africa': 'kampuni-ya-ujenzi-east-africa',
     'commercial-construction-east-africa': 'ujenzi-wa-majengo-ya-biashara-east-africa',
-    'infrastructure-construction-east-africa': 'ujenzi-wa-miundombinu-east-africa',
+    'infrastructure-projects-east-africa': 'ujenzi-wa-miundombinu-east-africa',
   };
   if (eaMap[enSlug]) return eaMap[enSlug];
   // Replace service prefix with Swahili equivalent

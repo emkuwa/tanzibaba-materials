@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
+import { business } from '@/data/businessFacts';
 import { AnalyticsProviders } from '@/lib/analytics/providers';
 
 const siteUrl = 'https://materials.tanzibaba.com';
@@ -25,11 +26,6 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
-    },
-  },
-  alternates: {
-    languages: {
-      'x-default': siteUrl,
     },
   },
   openGraph: {
@@ -57,104 +53,16 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'LocalBusiness',
-      '@id': `${siteUrl}/#business`,
-      name: 'Tanzibaba',
-      description: 'Premium construction materials supplier in Dar es Salaam — ready-mix concrete, aggregates, crushed stone, and road construction materials.',
-      url: siteUrl,
-      telephone: '+255716002790',
-      email: 'info@tanzibaba.co.tz',
-      parentOrganization: { '@id': `${siteUrl}/#organization` },
-      areaServed: 'Dar es Salaam, Tanzania',
-      image: `${siteUrl}/images/new/mobile-hero.webp`,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Dar es Salaam',
-        addressCountry: 'TZ',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: -6.7924,
-        longitude: 39.2083,
-      },
-      openingHoursSpecification: [
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '07:00', closes: '18:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Tuesday', opens: '07:00', closes: '18:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: '07:00', closes: '18:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Thursday', opens: '07:00', closes: '18:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '07:00', closes: '18:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '15:00' },
-      ],
-      sameAs: [
-        `https://wa.me/255716002790`,
-      ],
+      '@type': 'Organization', '@id': siteUrl + '/#organization',
+      name: business.name, url: siteUrl, logo: siteUrl + business.logo,
+      telephone: business.phone, email: business.email,
+      contactPoint: { '@type': 'ContactPoint', telephone: business.phone, contactType: 'customer service', availableLanguage: business.languages },
+      areaServed: business.serviceAreas.map(name => ({ '@type': 'Place', name })),
+      knowsAbout: ['Ready-mix concrete', 'Construction aggregates', 'Reinforcement steel', 'Pressure pipes', 'Construction boards', 'Concrete pumping'],
     },
-    {
-      '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
-      name: 'Tanzibaba',
-      url: siteUrl,
-      logo: `${siteUrl}/images/logo/tanzibaba.svg`,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: '+255716002790',
-        contactType: 'customer service',
-        availableLanguage: ['English', 'Swahili'],
-      },
-    },
-    {
-      '@type': 'Service',
-      '@id': `${siteUrl}/#service`,
-      name: 'Construction Materials Supply',
-      provider: { '@id': `${siteUrl}/#business` },
-      areaServed: 'Dar es Salaam, Tanzania',
-      description: 'Premium construction materials — ready-mix concrete (C10 to C50), gravel, crushed stone, and road construction aggregates — with washed sand technology.',
-    },
-    {
-      '@type': 'Service',
-      '@id': `${siteUrl}/#service-aggregates`,
-      name: 'Aggregate Supply & Crushing',
-      provider: { '@id': `${siteUrl}/#business` },
-      areaServed: 'Dar es Salaam, Coastal Region, Tanzania',
-      description: 'High-quality crushed stone and aggregates from our Lugoba crusher for road construction, building foundations, concrete production, and infrastructure development.',
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
-      name: 'Tanzibaba',
-      url: siteUrl,
-      publisher: { '@id': `${siteUrl}/#organization` },
-      inLanguage: 'en-TZ',
-    },
-    {
-      '@type': 'ImageObject',
-      '@id': `${siteUrl}/#image-hero`,
-      url: `${siteUrl}/images/new/mobile-hero.webp`,
-      contentUrl: `${siteUrl}/images/new/mobile-hero.webp`,
-      caption: 'Premium ready-mix concrete supply for commercial construction projects in Dar es Salaam',
-      representativeOfPage: true,
-    },
-    {
-      '@type': 'ImageObject',
-      '@id': `${siteUrl}/#image-featured-projects`,
-      url: `${siteUrl}/images/new/commercial-building.webp`,
-      contentUrl: `${siteUrl}/images/new/commercial-building.webp`,
-      caption: 'Featured construction projects supplied by Tanzibaba — commercial buildings, apartments, and infrastructure',
-    },
-    {
-      '@type': 'ImageObject',
-      '@id': `${siteUrl}/#image-washed-sand`,
-      url: `${siteUrl}/images/new/washed-sand.webp`,
-      contentUrl: `${siteUrl}/images/new/washed-sand.webp`,
-      caption: 'Advanced washed sand technology used in Tanzibaba concrete production for superior strength and durability',
-    },
-    {
-      '@type': 'ImageObject',
-      '@id': `${siteUrl}/#image-og-brand`,
-      url: `${siteUrl}/images/og-brand-image.png`,
-      contentUrl: `${siteUrl}/images/og-brand-image.png`,
-      caption: 'Tanzibaba — Premium Construction Materials Dar es Salaam',
-    },
+    { '@type': 'WebSite', '@id': siteUrl + '/#website', name: business.name, url: siteUrl, publisher: { '@id': siteUrl + '/#organization' }, inLanguage: ['en', 'sw'] },
+    // Legacy #business references remain supported without guessing a physical address.
+    { '@type': 'Organization', '@id': siteUrl + '/#business', name: business.name, url: siteUrl, sameAs: { '@id': siteUrl + '/#organization' } },
   ],
 };
 
@@ -166,7 +74,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/images/new/mobile-hero.webp" fetchPriority="high" />
         <link rel="icon" type="image/svg+xml" href="/images/logo/tanzibaba.svg" />
         <link rel="alternate icon" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

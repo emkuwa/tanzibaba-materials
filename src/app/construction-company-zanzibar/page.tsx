@@ -9,7 +9,7 @@ const siteUrl = 'https://materials.tanzibaba.com';
 
 export const metadata: Metadata = {
   title: 'Construction Company Zanzibar — Commercial & Hospitality Projects | Tanzibaba',
-  description: 'Construction company serving Zanzibar — commercial buildings, hotels, resorts and infrastructure projects. Class 1 contractor capabilities with ready-mix concrete supply.',
+  description: 'Construction company serving Zanzibar — commercial buildings, hotels, resorts and infrastructure projects. Confirm project scope, contractor credentials and materials requirements.',
   keywords: ['construction company Zanzibar', 'building contractor Zanzibar', 'hotel construction Zanzibar', 'construction Zanzibar', 'commercial construction Zanzibar'],
   alternates: { canonical: `${siteUrl}/construction-company-zanzibar` },
   openGraph: {
@@ -45,7 +45,7 @@ export default function ConstructionZanzibarPage() {
                 </span>
               </h1>
               <p className="text-lg text-gray-300 leading-relaxed mb-8 max-w-2xl">
-                Tanzibaba delivers construction projects across Zanzibar — commercial buildings, hotels, resorts and infrastructure. Backed by Class 1 contractor capabilities and ready-mix concrete supply.
+                Tanzibaba delivers construction projects across Zanzibar — commercial buildings, hotels, resorts and infrastructure. Confirm project scope, contractor credentials and materials requirements.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <a href="/major-projects#qualify" className="group inline-flex items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition-all shadow-2xl shadow-brand-600/40">

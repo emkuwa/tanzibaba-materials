@@ -123,7 +123,7 @@ export default function ReadyMixConcreteDarEsSalaam() {
                   <CheckCircle className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
                   <div>
                     <h3 className="font-bold text-gray-900">Consistent Quality Control</h3>
-                    <p className="text-sm text-gray-600">Every batch is produced in a computer-controlled batching plant with precise aggregate, cement, and water ratios. We test slump, temperature, and compressive strength at every stage to ensure consistency from load to load.</p>
+                    <p className="text-sm text-gray-600">Specify the approved mix design, batch records, slump, temperature and strength testing requirements for the pour.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -136,8 +136,8 @@ export default function ReadyMixConcreteDarEsSalaam() {
                 <div className="flex items-start gap-4">
                   <CheckCircle className="w-6 h-6 text-brand-600 shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="font-bold text-gray-900">Direct Pricing — No Middlemen</h3>
-                    <p className="text-sm text-gray-600">We supply directly from our own production facilities. No brokers, no markups. You get factory-direct pricing with full transparency. All quotes include 18% VAT so there are no hidden surprises.</p>
+                    <h3 className="font-bold text-gray-900">Project-Specific Pricing</h3>
+                    <p className="text-sm text-gray-600">Compare written quotations using the same concrete grade, quantity, delivery, pump requirements and VAT treatment.</p>
                   </div>
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function ReadyMixConcreteDarEsSalaam() {
         <section className="py-16 px-4 bg-brand-600">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">Ready to Order Ready-Mix Concrete in Dar es Salaam?</h2>
-            <p className="text-lg text-brand-100 mb-8">Get an instant online quote or speak with our team on WhatsApp. We respond within minutes.</p>
+            <p className="text-lg text-brand-100 mb-8">Get an instant online quote or speak with our team on WhatsApp. Confirm the delivered price with the team.</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="/#quick-price" className="inline-flex items-center gap-2 bg-white text-brand-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-50 transition-all shadow-xl">
                 <Zap className="w-5 h-5" /> Get Instant Quote

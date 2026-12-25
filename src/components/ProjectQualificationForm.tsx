@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackEvent } from '@/lib/analytics/events';
 import { Send, CheckCircle, Building, Package, MapPin, Phone, MessageCircle, Hash } from 'lucide-react';
 
 const projectTypes = [
@@ -23,7 +24,7 @@ const products = [
 ];
 
 export default function ProjectQualificationForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const [form, setForm] = useState({
     projectType: '',
     product: '',
@@ -37,21 +38,21 @@ export default function ProjectQualificationForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hi Tanzibaba!%0A%0AI need a price estimate:%0A%0AProject Type: ${form.projectType || 'Not specified'}%0AProduct: ${form.product || 'Not specified'}%0ALocation: ${form.location || 'Not specified'}%0AQuantity: ${form.quantity || 'Not specified'}%0APhone: ${form.phone || 'Not specified'}%0AWhatsApp: ${form.whatsapp || 'Not specified'}`;
-    window.open(`https://wa.me/255716002790?text=${msg}`, '_blank');
-    setSubmitted(true);
+    const msg = ['Hi Tanzibaba!', 'I need a price estimate:', `Project type: ${form.projectType || 'Not specified'}`, `Product: ${form.product || 'Not specified'}`, `Location: ${form.location || 'Not specified'}`, `Quantity: ${form.quantity || 'Not specified'}`, `Phone: ${form.phone || 'Not specified'}`, `WhatsApp: ${form.whatsapp || 'Not specified'}`].join('\n');
+    const url = `https://wa.me/255716002790?text=${encodeURIComponent(msg)}`;
+    trackEvent('project_whatsapp_intent', { method:'whatsapp' });
+    setWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  if (submitted) {
+  if (whatsappUrl) {
     return (
       <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm text-center">
-        <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <CheckCircle className="w-8 h-8 text-green-600" />
-        </div>
-        <h3 className="text-xl font-bold text-gray-900 mb-2">Thank You</h3>
-        <p className="text-gray-500 text-sm max-w-md mx-auto">
-          Your request has been sent via WhatsApp. Our team will respond with a price estimate within minutes.
-        </p>
+        <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><CheckCircle className="w-8 h-8 text-green-600" /></div>
+        <h3 className="text-xl font-bold text-gray-900 mb-2">Your project enquiry is ready</h3>
+        <p className="text-gray-500 text-sm max-w-md mx-auto mb-4">Send your prepared message in WhatsApp. Your enquiry has not been sent automatically.</p>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-green-600 text-white px-5 py-3 font-semibold"><MessageCircle className="w-4 h-4"/> Open WhatsApp</a>
+        <div className="mt-4"><button onClick={()=>setWhatsappUrl('')} className="text-sm text-brand-600 font-semibold">Edit enquiry</button></div>
       </div>
     );
   }
@@ -64,7 +65,7 @@ export default function ProjectQualificationForm() {
         </div>
         <div>
           <h3 className="font-bold text-gray-900">Get a Price Estimate</h3>
-          <p className="text-xs text-gray-500">Tell us what you need — we will respond quickly</p>
+          <p className="text-xs text-gray-500">Share the information needed for a quotation</p>
         </div>
       </div>
 
@@ -135,7 +136,7 @@ export default function ProjectQualificationForm() {
         </button>
 
         <p className="text-xs text-gray-400 text-center">
-          We will respond with a price estimate within minutes.
+          Send the prepared message in WhatsApp to request your estimate.
         </p>
       </div>
     </form>

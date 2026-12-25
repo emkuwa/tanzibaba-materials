@@ -25,13 +25,13 @@ export interface ConstructionService {
 export const materialsServices: MaterialsService[] = [
   {
     slug: 'ready-mix-concrete', name: 'Ready-Mix Concrete', shortName: 'Ready-Mix Concrete', badge: 'Ready-Mix Concrete', icon: 'Truck',
-    desc: 'supplies premium ready-mix concrete using washed sand technology with grades C10 to C50',
-    metaDescBase: 'Ready-mix concrete supply in {location}. Grades C10 to C50 with washed sand technology.',
+    desc: 'accepts ready-mix concrete supply enquiries by grade, quantity and specification',
+    metaDescBase: 'Ready-mix concrete supply in {location}. Confirm grade, mix specification and delivery availability.',
     keywords: ['ready mix concrete', 'zege', 'zege supplier', 'concrete supplier', 'concrete company', 'concrete distributor', 'concrete delivery', 'concrete dar es salaam', 'zege delivery', 'concrete na kokoto', 'msambazaji wa zege', 'concrete company tanzania', 'concrete price tanzania', 'zege dar es salaam', 'concrete Zanzibar', 'concrete Dodoma'],
   },
   {
     slug: 'aggregates-supplier', name: 'Aggregates Supply', shortName: 'Aggregates', badge: 'Aggregates Supplier', icon: 'Package',
-    desc: 'supplies construction aggregates including gravel, crushed stone, kokoto, and base course materials from quality-controlled production',
+    desc: 'supplies construction aggregates including gravel, crushed stone, kokoto, and base course materials with source and grading confirmed per order',
     metaDescBase: 'Construction aggregates supply in {location}. Gravel, crushed stone, kokoto and base course materials.',
     keywords: ['kokoto', 'kokoto supplier', 'aggregates supplier', 'gravel supplier', 'crusher dust', 'road base', 'msambazaji wa kokoto', 'kokoto dar es salaam', 'kokoto Zanzibar', 'gravel tanzania', 'aggregates tanzania', 'crushed stone dar', 'kokoto na concrete', 'kokoto kwa ujenzi', 'building materials tanzania'],
   },
@@ -60,7 +60,7 @@ export const constructionServices: ConstructionService[] = [
     slug: 'construction-company', name: 'Construction Company', shortName: 'Construction', badge: 'Construction Company', icon: 'Building2',
     desc: 'delivers commercial, industrial and infrastructure construction projects',
     capabilities: ['Commercial Buildings', 'Industrial Facilities', 'Infrastructure Projects', 'Government Projects', 'Turnkey Construction', 'Regional Project Support'],
-    keywords: ['construction company', 'kampuni ya ujenzi', 'building contractor', 'class 1 contractor', 'commercial construction', 'infrastructure contractor', 'kampuni ya ujenzi dar es salaam', 'construction company tanzania', 'ujenzi wa majengo', 'contractor tanzania', 'general contractor dar', 'ujenzi wa barabara', 'construction dar es salaam', 'building contractor tanzania', 'mkandarasi tanzania', 'construction company kenya', 'construction company uganda'],
+    keywords: ['construction company', 'kampuni ya ujenzi', 'building contractor', 'commercial construction', 'infrastructure contractor', 'kampuni ya ujenzi dar es salaam', 'construction company tanzania', 'ujenzi wa majengo', 'contractor tanzania', 'general contractor dar', 'ujenzi wa barabara', 'construction dar es salaam', 'building contractor tanzania', 'mkandarasi tanzania', 'construction company kenya', 'construction company uganda'],
     faqQ: (l) => `What construction services does Tanzibaba offer in ${l}?`,
     faqA: (l) => `Tanzibaba offers commercial buildings, industrial facilities, infrastructure projects, government projects and turnkey construction in ${l}. Primary operations in Dar es Salaam, Zanzibar and Dodoma with regional project support available.`,
   },

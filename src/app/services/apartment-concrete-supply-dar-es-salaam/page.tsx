@@ -155,7 +155,7 @@ export default function ApartmentConcreteSupplyDarEsSalaam() {
               {[
                 { step: '1', title: 'Project Assessment', desc: 'Tell us about your apartment building project — number of floors, structural requirements, pour schedule, and site location.' },
                 { step: '2', title: 'Custom Mix Design', desc: 'Our technical team works with your engineer to finalize the concrete grade, admixtures, and pump requirements.' },
-                { step: '3', title: 'Supply Planning', desc: 'We schedule production across our plant network to ensure consistent supply for every pour phase of your project.' },
+                { step: '3', title: 'Supply Planning', desc: 'Share the phased pour schedule so availability, dispatch and placement requirements can be confirmed.' },
                 { step: '4', title: 'Delivery & Pumping', desc: 'Fresh concrete arrives with our mixer fleet, and our pump service places it exactly where needed — floor by floor.' },
               ].map((item) => (
                 <div key={item.step} className="text-center">

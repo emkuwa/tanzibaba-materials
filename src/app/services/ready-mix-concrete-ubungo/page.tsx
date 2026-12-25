@@ -94,7 +94,7 @@ export default function ReadyMixConcreteUbungo() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-white rounded-xl p-6 border border-gray-100">
                 <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><CheckCircle className="w-5 h-5 text-brand-600" /> Local Production in Ubungo</h3>
-                <p className="text-sm text-gray-600">Our production location serving the Ubungo corridor means mixer trucks travel shorter distances to reach your site. Concrete arrives fresher, within its working life, and at a lower transport cost.</p>
+                <p className="text-sm text-gray-600">Confirm the dispatch route, travel time, concrete working life and access restrictions for your Ubungo site.</p>
               </div>
               <div className="bg-white rounded-xl p-6 border border-gray-100">
                 <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2"><CheckCircle className="w-5 h-5 text-brand-600" /> Full Grade Range Available</h3>

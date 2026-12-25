@@ -202,7 +202,7 @@ export default function BulldozerPage() {
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 60%)' }} />
               <div className="relative z-10">
                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold mb-4">Ready to Hire a Bulldozer?</h2>
-                <p className="text-gray-400 text-sm md:text-lg mb-8 max-w-2xl mx-auto">Get a quote within minutes. Our team will match you with the right bulldozer for your project.</p>
+                <p className="text-gray-400 text-sm md:text-lg mb-8 max-w-2xl mx-auto">Request an equipment quotation. Our team will match you with the right bulldozer for your project.</p>
                 <div className="flex flex-wrap gap-4 justify-center">
                   <a href="https://wa.me/255716002790" target="_blank" className="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-lg text-base">
                     Request Quote <ArrowRight className="w-4 h-4" />

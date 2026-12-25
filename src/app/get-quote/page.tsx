@@ -147,7 +147,7 @@ export default function GetQuotePage() {
       return { type: 'other' as const, materialCost, transportCost: deliveryCost, subtotal, vat, grandTotal };
     }
     return null;
-  }, [selectedGrades, qty, pump, isConcrete, needsSpec, selectedSpec, productQtyValue, isOtherProduct, productCategory, productQtyMode]);
+  }, [selectedGrades, qty, pump, isConcrete, needsSpec, selectedSpec, productQtyValue, isOtherProduct, productCategory]);
 
   const isQuickProduct = isNotSure || isOtherProduct || (needsSpec && !productCategory);
   const totalSteps = isConcrete ? 10 : isGravel ? 8 : isNotSure ? 4 : (needsSpec ? 6 : isMulti ? 5 : 5);

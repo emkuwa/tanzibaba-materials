@@ -38,7 +38,7 @@ export default function VijanaTowers() {
       <main>
         <section className="relative min-h-[70vh] flex items-center bg-gray-950 overflow-hidden pt-20">
           <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80" alt="Vijana Towers commercial concrete supply Dar es Salaam" className="w-full h-full object-cover" style={{ objectPosition: '50% 25%' }} />
+            <Image fill sizes="100vw" priority src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80" alt="Vijana Towers commercial concrete supply Dar es Salaam" className="w-full h-full object-cover" style={{ objectPosition: '50% 25%' }} />
             <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/90 to-gray-950/60" />
           </div>
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

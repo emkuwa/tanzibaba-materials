@@ -39,7 +39,7 @@ export default function ConcreteForApartments() {
       <main>
         <section className="relative min-h-[50vh] flex items-center bg-gray-950 overflow-hidden pt-20">
           <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80" alt="Ready-mix concrete for apartment buildings" className="w-full h-full object-cover" style={{ objectPosition: '50% 40%' }} />
+            <Image fill sizes="100vw" priority src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80" alt="Ready-mix concrete for apartment buildings" className="w-full h-full object-cover" style={{ objectPosition: '50% 40%' }} />
             <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/90 to-gray-950/60" />
           </div>
           <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

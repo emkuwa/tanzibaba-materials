@@ -80,7 +80,7 @@ export default function BlogIndex() {
       <main>
         <section className="relative min-h-[50vh] flex items-center bg-gray-950 overflow-hidden pt-20">
           <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1600&q=80" alt="Concrete construction blog" className="w-full h-full object-cover" />
+            <Image fill sizes="100vw" priority src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1600&q=80" alt="Concrete construction blog" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/90 to-gray-950/70" />
           </div>
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -112,8 +112,8 @@ export default function BlogIndex() {
                   href={`/blog/${article.slug}`}
                   className="group bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl hover:border-brand-200 transition-all duration-300 flex flex-col"
                 >
-                  <div className="aspect-[16/9] overflow-hidden">
-                    <img
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <Image fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       src={article.image}
                       alt={article.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Calendar, MessageCircle, Newspaper, Clock } from 'lucide-react';
@@ -67,7 +68,7 @@ export default function NewsIndex() {
       <main>
         <section className="relative min-h-[45vh] flex items-center bg-gray-950 overflow-hidden pt-20">
           <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80" alt="Construction industry news" className="w-full h-full object-cover" />
+            <Image fill sizes="100vw" priority src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80" alt="Construction industry news" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/90 to-gray-950/70" />
           </div>
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

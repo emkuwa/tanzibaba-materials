@@ -79,7 +79,7 @@ export default function WhatIsReadyMixConcrete() {
       <main>
         <section className="relative min-h-[50vh] flex items-center bg-gray-950 overflow-hidden pt-20">
           <div className="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1600&q=80" alt="What is ready-mix concrete — complete guide for Dar es Salaam construction" className="w-full h-full object-cover" style={{ objectPosition: '50% 50%' }} />
+            <Image fill sizes="100vw" priority src="https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1600&q=80" alt="What is ready-mix concrete — complete guide for Dar es Salaam construction" className="w-full h-full object-cover" style={{ objectPosition: '50% 50%' }} />
             <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/90 to-gray-950/60" />
           </div>
           <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

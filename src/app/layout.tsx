@@ -204,6 +204,7 @@ export default function RootLayout({
       </head>
       <body>
         <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element -- direct Meta no-JavaScript tracking pixel; optimization would change its semantics */}
           <img height="1" width="1" style={{ display: 'none' }} alt="" src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`} />
         </noscript>
         <AnalyticsProviders>

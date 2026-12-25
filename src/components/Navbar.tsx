@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, Phone, ChevronDown, HardHat, Building2, Calculator, BookOpen, Users, Newspaper, FileText, Mail } from 'lucide-react';
@@ -169,7 +171,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link href="/" className="flex items-center gap-0 group shrink-0">
-            <img src="/images/logo/tanzibaba.svg" alt="T" className="w-[30px] h-[30px] md:w-[36px] md:h-[36px] group-hover:scale-105 transition-transform" />
+            <Image width={36} height={36} unoptimized src="/images/logo/tanzibaba.svg" alt="T" className="w-[30px] h-[30px] md:w-[36px] md:h-[36px] group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-xl md:text-2xl tracking-tight">
               <span className="text-brand-600">anzi</span>
               <span className="text-orange-500">baba</span>

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -8,7 +9,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
           <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-0 mb-4">
-              <img src="/images/logo/tanzibaba.svg" alt="T" className="w-[30px] h-[30px] md:w-[36px] md:h-[36px]" />
+              <Image width={36} height={36} unoptimized src="/images/logo/tanzibaba.svg" alt="T" className="w-[30px] h-[30px] md:w-[36px] md:h-[36px]" />
               <span className="font-extrabold text-xl md:text-2xl tracking-tight">
                 <span className="text-brand-400">anzi</span>
                 <span className="text-orange-400">baba</span>

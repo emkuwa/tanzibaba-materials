@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Users, FileText, CheckCircle, Truck, Package, LogOut, Search, Plus, Download } from 'lucide-react';
@@ -16,19 +16,10 @@ export default function AdminPage() {
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'quotes' | 'suppliers'>('dashboard');
   const [search, setSearch] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
-  useEffect(() => {
-    if (!loading && (!user || user.role !== 'ADMIN')) {
-      router.push('/login');
-      return;
-    }
-    if (user) {
-      loadData();
-    }
-  }, [user, loading, router, activeTab]);
-
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
       if (activeTab === 'dashboard') {
         const s = await api.orders.stats();
@@ -36,21 +27,30 @@ export default function AdminPage() {
       }
       if (activeTab === 'quotes') {
         const params = new URLSearchParams();
-        if (search) params.set('search', search);
+        if (appliedSearch) params.set('search', appliedSearch);
         if (statusFilter) params.set('status', statusFilter);
         const res = await api.quotes.getAll(`?${params.toString()}`);
         setQuotes(res.quotes);
       }
       if (activeTab === 'suppliers') {
         const params = new URLSearchParams();
-        if (search) params.set('search', search);
+        if (appliedSearch) params.set('search', appliedSearch);
         const res = await api.suppliers.getAll(`?${params.toString()}`);
         setSuppliers(res.suppliers);
       }
     } catch (err) {
       console.error(err);
     }
-  };
+  }, [activeTab, appliedSearch, statusFilter]);
+
+  useEffect(() => {
+    if (loading) return;
+    if (!user || user.role !== 'ADMIN') {
+      router.push('/login');
+      return;
+    }
+    void loadData();
+  }, [user, loading, router, loadData]);
 
   const handleMatchSupplier = async (quoteId: string) => {
     if (!confirm('Assign this quote for processing?')) return;
@@ -156,10 +156,10 @@ export default function AdminPage() {
                     className="input-field pl-10 py-2 text-sm"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && loadData()}
+                    onKeyDown={(e) => e.key === 'Enter' && (search === appliedSearch ? loadData() : setAppliedSearch(search))}
                   />
                 </div>
-                <select className="input-field py-2 text-sm w-40" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setTimeout(loadData, 0); }}>
+                <select className="input-field py-2 text-sm w-40" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setAppliedSearch(search); }}>
                   <option value="">All Status</option>
                   <option value="SUBMITTED">Submitted</option>
                   <option value="QUOTED">Quoted</option>
@@ -229,7 +229,7 @@ export default function AdminPage() {
                     className="input-field pl-10 py-2 text-sm"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && loadData()}
+                    onKeyDown={(e) => e.key === 'Enter' && (search === appliedSearch ? loadData() : setAppliedSearch(search))}
                   />
                 </div>
               </div>

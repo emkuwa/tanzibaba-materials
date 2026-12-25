@@ -84,6 +84,11 @@ for bot in ('OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-Web','Claude-Sear
     if not re.search(r'User-Agent: '+re.escape(bot)+r'\s+Allow: /', robots, flags=re.I): errors.append(f'Robots allow missing {bot}')
 for path in ('/admin','/dashboard','/api/','/quote/','/login','/register'):
     if f'Disallow: {path}' not in robots: errors.append(f'Robots restriction missing {path}')
+manifest = json.loads(Path('.next/routes-manifest.json').read_text())
+ward_redirects = [x for x in manifest.get('redirects', []) if x.get('source','').startswith('/ready-mix-concrete-') and x.get('destination') == '/ready-mix-concrete-dar-es-salaam']
+if len(ward_redirects) != 46 or any(x.get('statusCode') != 307 for x in ward_redirects):
+    errors.append('Expected 46 explicit reversible 307 legacy ward redirects')
+stats['legacy_http_redirects'] = len(ward_redirects)
 catalogue = json.loads((ROOT / 'products/catalogue.json.body').read_text())
 if len(catalogue['products']) != 10: errors.append('Public catalogue must contain 10 products')
 for product in catalogue['products']:

@@ -7,8 +7,13 @@ import { useAuth } from '@/lib/auth';
 
 const navItems = [
   {
-    label: 'Products', icon: HardHat, href: '/#products',
+    label: 'Products', icon: HardHat, href: '/products',
     children: [
+      { label: 'All product specifications', href: '/products' },
+      { label: 'Reinforcement steel', href: '/products/reinforcement-steel-bars' },
+      { label: 'HDPE & PVC pipes', href: '/products/hdpe-pipes' },
+      { label: 'Water tanks', href: '/products/water-storage-tanks' },
+      { label: 'Gypsum & marine boards', href: '/products/gypsum-boards' },
       { label: 'Aggregates', href: '/aggregates-supplier-dar-es-salaam' },
       { label: 'Sand', href: '/aggregates-supplier-dar-es-salaam' },
       { label: 'Gravel', href: '/aggregates-supplier-dar-es-salaam' },

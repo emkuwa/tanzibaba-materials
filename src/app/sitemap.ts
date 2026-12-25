@@ -1,3 +1,4 @@
+import { catalogue, catalogueUrl } from '@/data/productCatalogue';
 import type { MetadataRoute } from 'next';
 import areas, { concreteGrades, siteUrl } from '@/data/locations';
 import { materialsServices, constructionServices } from '@/data/services';
@@ -163,6 +164,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...mainEntries,
+    ...[catalogueUrl, ...catalogue.map(p=>`${catalogueUrl}/${p.slug}`)].map(url=>({url, changeFrequency: 'monthly' as const, priority: 0.8})),
     ...areaEntries, ...gradeEntries, ...projectTypeEntries, ...overviewEntries,
     ...materialsEntries, ...tzConstructionEntries, ...africaConstructionEntries,
     ...swahiliEntries, ...governmentEntries,

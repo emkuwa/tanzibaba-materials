@@ -21,7 +21,7 @@ export default function InfrastructureConstructionGuide() {
       <main>
         <article className="max-w-4xl mx-auto px-4 py-20">
           <h1 className="text-4xl font-extrabold text-gray-900 mb-4">Infrastructure Construction Guide Tanzania</h1>
-          <p className="text-gray-500 mb-8">Infrastructure construction is the backbone of Tanzania's development. This guide covers road networks, bridges, drainage systems and public utilities — from planning through to completion.</p>
+          <p className="text-gray-500 mb-8">Infrastructure construction is the backbone of Tanzania&apos;s development. This guide covers road networks, bridges, drainage systems and public utilities — from planning through to completion.</p>
 
           <section className="mb-12">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Infrastructure Project Types</h2>

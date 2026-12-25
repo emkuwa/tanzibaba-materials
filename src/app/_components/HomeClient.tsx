@@ -12,6 +12,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import { concreteGrades, fmtPrice } from '@/data/locations';
+import { catalogue } from '@/data/productCatalogue';
 import { homeFaqs } from '@/data/homeFaq';
 
 const equipmentList = [
@@ -60,7 +61,7 @@ const whyUs = [
 ];
 
 const productOptions = [
-  'Ready Mix Concrete', 'Aggregates', 'Gravel', 'Washed Sand', 'Road Base', 'Concrete Blocks', 'Paving Blocks', 'Culvert Pipes', 'Precast Products', 'Other'
+  'Ready Mix Concrete', 'Aggregates', 'Gravel', 'Washed Sand', 'Road Base', 'Concrete Blocks', 'Paving Blocks', 'Culvert Pipes', 'Precast Products', ...catalogue.map(p=>p.name), 'Other'
 ];
 
 const locationOptions = [
@@ -84,8 +85,8 @@ export default function HomeClient() {
   }, [search]);
 
   const handleQuickQuote = () => {
-    const msg = `Hi Tanzibaba!%0A%0AI need a price estimate:%0A%0AProduct: ${form.product || 'Not specified'}%0ALocation: ${form.location || 'Not specified'}%0AQuantity: ${form.quantity || 'Not specified'}%0APhone: ${form.phone || 'Not specified'}`;
-    window.open(`https://wa.me/255716002790?text=${msg}`, '_blank');
+    const msg = encodeURIComponent(`Hi Tanzibaba!\n\nI need a price estimate:\n\nProduct: ${form.product || 'Not specified'}\nLocation: ${form.location || 'Not specified'}\nQuantity: ${form.quantity || 'Not specified'}\nPhone: ${form.phone || 'Not specified'}`);
+    window.open(`https://wa.me/255716002790?text=${msg}`, '_blank', 'noopener,noreferrer');
     setShowQuote(false);
     setForm({ product: '', location: '', quantity: '', phone: '' });
   };
@@ -256,6 +257,7 @@ export default function HomeClient() {
                 </Link>
               ))}
             </div>
+            <div className="text-center mt-7"><Link href="/products" className="inline-flex items-center gap-2 text-brand-700 font-semibold">View full materials catalogue — steel, pipes, tanks and boards <ArrowRight className="w-4 h-4" /></Link></div>
           </div>
         </section>
 

@@ -135,7 +135,7 @@ export default function CommercialConstructionPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-bold text-gray-900 group-hover:text-brand-600 transition-colors">Dodoma</h3>
-                    <p className="text-sm text-gray-500 mt-1">Commercial construction in Tanzania's capital.</p>
+                    <p className="text-sm text-gray-500 mt-1">Commercial construction in Tanzania&apos;s capital.</p>
                   </div>
                   <ArrowRight className="w-5 h-5 text-brand-600 opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0" />
                 </div>

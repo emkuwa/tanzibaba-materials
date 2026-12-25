@@ -64,7 +64,7 @@ export default function LoginPage() {
             </button>
           </form>
           <div className="mt-4 text-center text-sm text-gray-500">
-            Don't have an account?{' '}
+            Don&apos;t have an account?{' '}
             <Link href="/register" className="text-brand-600 font-medium hover:text-brand-700">Register</Link>
           </div>
           <div className="mt-4 text-center">

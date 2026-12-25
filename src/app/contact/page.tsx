@@ -27,14 +27,14 @@ const contactMethods = [
     title: 'Phone / WhatsApp',
     value: '0716 002 790',
     href: 'tel:0716002790',
-    note: 'Available Mon–Sat, 07:00–18:00',
+    note: 'Published hours: Mon–Fri 07:00–18:00; Sat 08:00–15:00',
   },
   {
     icon: <MessageCircle className="w-6 h-6" />,
     title: 'WhatsApp Chat',
     value: 'Chat with us now',
     href: 'https://wa.me/255716002790',
-    note: 'Quickest response time',
+    note: 'Send your specification and delivery site',
   },
   {
     icon: <Mail className="w-6 h-6" />,
@@ -59,9 +59,9 @@ const contactMethods = [
   },
   {
     icon: <MapPin className="w-6 h-6" />,
-    title: 'Office Location',
+    title: 'Service enquiries',
     value: 'Dar es Salaam, Tanzania',
-    note: 'Operations across Dar es Salaam, Zanzibar and Dodoma',
+    note: 'Delivery feasibility confirmed by project',
   },
 ];
 
@@ -85,7 +85,7 @@ export default function Contact() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-300">Tanzibaba</span>
               </h1>
               <p className="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8 max-w-lg">
-                Ready to order premium ready-mix concrete? Reach out — we&apos;ll respond within minutes.
+                Send your construction materials specification, quantity and delivery site to request a quotation.
               </p>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function Contact() {
             <div className="space-y-4">
               {[
                 { q: 'What are your hours?', a: 'We operate Monday to Friday 07:00–18:00, Saturday 08:00–15:00, and Sunday closed. Emergency orders can be arranged via WhatsApp outside these hours.' },
-                { q: 'How do I get a quote?', a: 'The quickest way is WhatsApp at 0716 002 790. You can also email quotes@tanzibaba.co.tz or use our online form at /get-quote. We typically respond within minutes during business hours.' },
+                { q: 'How do I get a quote?', a: 'The quickest way is WhatsApp at 0716 002 790. You can also email quotes@tanzibaba.co.tz or use our online form at /get-quote. Confirm availability and quotation terms with the team.' },
                 { q: 'Do you deliver nationwide?', a: 'We operate primarily in Dar es Salaam, Zanzibar and Dodoma. Additional regions in Tanzania can be serviced subject to project requirements. Contact us to discuss delivery to your location.' },
                 { q: 'What payment methods do you accept?', a: 'We accept bank transfer, mobile money (M-Pesa, Tigo Pesa, Airtel Money), and cash. Corporate accounts with credit terms are available for qualifying businesses.' },
                 { q: 'How quickly can I get delivery?', a: 'For Dar es Salaam deliveries, we can often arrange same-day or next-day delivery once your order is confirmed. Contact us early in the day for best availability.' },
@@ -167,7 +167,7 @@ export default function Contact() {
           '@type': 'FAQPage',
           mainEntity: [
             { q: 'What are your hours?', a: 'We operate Monday to Friday 07:00–18:00, Saturday 08:00–15:00, and Sunday closed. Emergency orders can be arranged via WhatsApp outside these hours.' },
-            { q: 'How do I get a quote?', a: 'The quickest way is WhatsApp at 0716 002 790. You can also email quotes@tanzibaba.co.tz or use our online form at /get-quote. We typically respond within minutes during business hours.' },
+            { q: 'How do I get a quote?', a: 'The quickest way is WhatsApp at 0716 002 790. You can also email quotes@tanzibaba.co.tz or use our online form at /get-quote. Confirm availability and quotation terms with the team.' },
             { q: 'Do you deliver nationwide?', a: 'We operate primarily in Dar es Salaam, Zanzibar and Dodoma. Additional regions in Tanzania can be serviced subject to project requirements. Contact us to discuss delivery to your location.' },
             { q: 'What payment methods do you accept?', a: 'We accept bank transfer, mobile money (M-Pesa, Tigo Pesa, Airtel Money), and cash. Corporate accounts with credit terms are available for qualifying businesses.' },
             { q: 'How quickly can I get delivery?', a: 'For Dar es Salaam deliveries, we can often arrange same-day or next-day delivery once your order is confirmed. Contact us early in the day for best availability.' },

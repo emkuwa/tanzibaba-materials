@@ -13,6 +13,7 @@ const categories = [
 export const metadata = {
   title: 'Construction Resources & Downloads | Tanzibaba',
   description: 'Free construction guides, checklists, templates, BOQ samples, forms and downloads for construction professionals in Tanzania.',
+  alternates: { canonical: 'https://materials.tanzibaba.com/resources' },
 };
 
 export default function ResourcesPage() {

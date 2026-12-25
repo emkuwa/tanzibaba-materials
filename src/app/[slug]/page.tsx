@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Truck, CheckCircle, Shield, MapPin, MessageCircle, ArrowRight, Zap, Factory, Scale, HardHat, Building2, Building, Warehouse, Store, Route, Package, CircleDot, Layers, Grid } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -9,7 +9,7 @@ import areas, { getAreaBySlug, materialTypes, getMaterialTypeBySlug, concreteGra
 import { materialsServices, constructionServices } from '@/data/services';
 import { allMaterialsLocations, getMaterialsLocationBySlug } from '@/data/materialsLocations';
 import { tanzaniaRegions, africaCountries, getRegionBySlug, getCountryBySlug } from '@/data/countries';
-import { getSwahiliSlug } from '@/data/swahili';
+import { getSwahiliSlug, generateSwahiliSlugs } from '@/data/swahili';
 
 interface PageProps { params: { slug: string } }
 
@@ -131,7 +131,7 @@ function parseSlug(slug: string): { type: 'area' | 'grade' | 'project' | 'overvi
 
 function addHreflang(slug: string, meta: Metadata): Metadata {
   const swSlug = getSwahiliSlug(slug);
-  if (!swSlug) return meta;
+  if (!swSlug || !generateSwahiliSlugs().includes(swSlug)) return meta;
   return {
     ...meta,
     alternates: {
@@ -139,6 +139,7 @@ function addHreflang(slug: string, meta: Metadata): Metadata {
       languages: {
         'en': `${siteUrl}/${slug}`,
         'sw': `${siteUrl}/sw/${swSlug}`,
+        'x-default': `${siteUrl}/${slug}`,
       },
     },
   };
@@ -953,6 +954,9 @@ export default function SEOPage({ params }: PageProps) {
     if (location && !overviewData[slug] && !districtPages[slug]) {
       return (<><Navbar /><main><MaterialsLocationContent slug={slug} /></main><Footer /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ { '@type': 'LocalBusiness', '@id': `${siteUrl}/#business`, name: 'Tanzibaba', url: siteUrl, telephone: '+255716002790', areaServed: `${location.name}, ${location.region}` }, { '@type': 'Service', name: `${materialsService.name} ${location.name}`, provider: { '@id': `${siteUrl}/#business` }, areaServed: `${location.name}, ${location.region}` }, { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl }, { '@type': 'ListItem', position: 2, name: `${materialsService.name} ${location.name}`, item: `${siteUrl}/${slug}` } ] } ] }) }} /></>);
     }
+    // These older ward-level ready-mix paths previously returned a not-found page.
+    // Keep a useful route without publishing duplicate ward landing pages.
+    if (materialsService.slug === 'ready-mix-concrete' && getAreaBySlug(rest)) redirect('/ready-mix-concrete-dar-es-salaam');
     notFound();
   }
 

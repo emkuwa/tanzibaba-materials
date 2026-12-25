@@ -1,3 +1,5 @@
+import { attributionParams, detectAI, firstTouch } from './attribution';
+
 // ============================================================
 // EVENT TRACKING — Tanzibaba Materials
 // ============================================================
@@ -19,14 +21,15 @@ type EventParams = Record<string, string | number | boolean>;
 // ---- Core helper: pushes to all active trackers ----
 
 function fire(event: string, params: EventParams = {}) {
+  const attributed = { ...params, ...attributionParams() };
   // GA4 / gtag
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag('event', event, params);
+    window.gtag('event', event, attributed);
   }
 
   // GTM dataLayer
   if (typeof window !== 'undefined' && Array.isArray(window.dataLayer)) {
-    window.dataLayer.push({ event, ...params });
+    window.dataLayer.push({ event, ...attributed });
   }
 
   // Meta Pixel custom events
@@ -106,37 +109,14 @@ export function trackEvent(name: string, params?: EventParams) {
 // ============================================================
 // Matches referrer hosts belonging to answer engines / AI search
 // surfaces so referral traffic from them is identifiable in GA4.
-const AI_REFERRER_PATTERNS: { id: string; match: RegExp }[] = [
-  { id: 'chatgpt', match: /(^|\.)chatgpt\.com$/ },
-  { id: 'openai', match: /(^|\.)openai\.com$/ },
-  { id: 'perplexity', match: /(^|\.)perplexity\.ai$/ },
-  { id: 'copilot', match: /(^|\.)copilot\.microsoft\.com$/ },
-  { id: 'bing-chat', match: /(^|\.)bing\.com$/ },
-  { id: 'gemini', match: /(^|\.)gemini\.google\.com$/ },
-  { id: 'google-ai', match: /(^|\.)(google\.[a-z.]+|grok\.com)$/ },
-  { id: 'claude', match: /(^|\.)claude\.ai$/ },
-  { id: 'you', match: /(^|\.)you\.com$/ },
-  { id: 'phind', match: /(^|\.)phind\.com$/ },
-];
-
-/** Identify which AI surface (if any) referred the current session. Returns null when not measurable. */
+/** Actual AI surface referral only; ordinary Google/Bing search is not AI. */
 export function detectAIReferrer(): string | null {
-  if (typeof document === 'undefined') return null;
-  try {
-    const ref = document.referrer;
-    if (!ref) return null;
-    const host = new URL(ref).hostname.toLowerCase();
-    for (const p of AI_REFERRER_PATTERNS) {
-      if (p.match.test(host)) return p.id;
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  return typeof document === 'undefined' ? null : detectAI(document.referrer);
 }
 
 /** Fire once per session when the visitor arrived from an AI answer engine. */
 export function trackAIReferral() {
+  firstTouch();
   const source = detectAIReferrer();
   if (!source) return;
   try {

@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { attributionParams } from '@/lib/analytics/attribution';
+import { trackEvent } from '@/lib/analytics/events';
 import { Phone, MessageCircle, CheckCircle, X, Send, FileText } from 'lucide-react';
 
 interface LeadCaptureFormProps {
@@ -34,12 +36,11 @@ export default function LeadCaptureForm({ product = '', location = '', quantity 
       description: form.description,
       timestamp: new Date().toISOString(),
       source: 'website_lead_capture',
+      ...attributionParams(),
     };
 
-    // Save to localStorage
-    const existingLeads = JSON.parse(localStorage.getItem('tanzibaba_leads') || '[]');
-    existingLeads.push(leadData);
-    localStorage.setItem('tanzibaba_leads', JSON.stringify(existingLeads));
+    // Do not retain phone numbers or free-text lead data in browser storage.
+    trackEvent('lead_whatsapp_intent', { method: 'whatsapp' });
 
     // Try to send to API (fire and forget)
     fetch('/api/leads', {

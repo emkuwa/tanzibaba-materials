@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Truck, CheckCircle, Shield, MapPin, MessageCircle, ArrowRight, Zap, Factory, Scale, HardHat, Building2, Package, CircleDot, Grid } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -11,6 +12,7 @@ import { generateSwahiliSlugs, parseSwahiliSlug, getSwahiliServiceData, swahiliS
 
 interface PageProps { params: { slug: string } }
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return generateSwahiliSlugs().map(slug => ({ slug }));
 }
@@ -30,7 +32,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
 
   // Build full English slug from parsed components for reciprocal hreflang
   let enFullSlug: string | null = null;
-  if (parsed.enLocationSlug) {
+  if (parsed.serviceType === 'east-africa' && parsed.enServiceSlug === 'infrastructure-construction') {
+    enFullSlug = 'infrastructure-projects-east-africa';
+  } else if (parsed.enLocationSlug) {
     enFullSlug = `${parsed.enServiceSlug}-${parsed.enLocationSlug}`;
   } else if (parsed.serviceType === 'special') {
     // Special pages map directly via swahiliSpecialPages
@@ -47,6 +51,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       canonical: `${siteUrl}/sw/${slug}`,
       languages: {
         'en': enUrl || undefined,
+        'sw': `${siteUrl}/sw/${slug}`,
         'x-default': enUrl || undefined,
       },
     },
@@ -231,14 +236,14 @@ function SwahiliConstructionContent({ slug, parsed }: { slug: string; parsed: No
 export default function SwahiliPage({ params }: PageProps) {
   const slug = params.slug;
   const parsed = parseSwahiliSlug(slug);
-  if (!parsed) return <><Navbar /><main className="py-32 text-center text-gray-500">Page haijapatikana</main><Footer /></>;
+  if (!parsed) notFound();
 
   const isConstruction = parsed.serviceType === 'construction' || parsed.serviceType === 'special' || parsed.serviceType === 'east-africa';
 
   return (
     <>
       <Navbar />
-      <main>
+      <main lang="sw">
         {isConstruction ? (
           <SwahiliConstructionContent slug={slug} parsed={parsed} />
         ) : (

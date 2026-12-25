@@ -4,7 +4,8 @@ import areas, { concreteGrades, siteUrl } from '@/data/locations';
 import { materialsServices, constructionServices } from '@/data/services';
 import { darEsSalaamLocations, zanzibarLocations, extraLocations } from '@/data/materialsLocations';
 import { tanzaniaRegions, africaCountries } from '@/data/countries';
-import { generateSwahiliSlugs } from '@/data/swahili';
+import { catalogueRevision } from '@/data/businessFacts';
+import { generateSwahiliSlugs, getSwahiliSlug, parseSwahiliSlug } from '@/data/swahili';
 import { govPages } from '@/data/government/pages';
 import { checklists } from '@/data/government/links';
 import { allArticles } from '@/data/knowledge/articles';
@@ -56,17 +57,15 @@ const locationPages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ['', '/get-quote', '/about', '/contact', '/faq', '/major-projects',
+  const staticPages = ['', '/get-quote', '/about', '/contact', '/faq', '/projects', '/equipment', '/blog', '/news', '/resources',
     '/tools', '/directory', '/learn',
     '/commercial-construction',
   ];
-  // Stable last-modified date: only bump when content actually changes.
-  // Using `new Date()` here would mark every URL as changed on each build.
-  const today = new Date('2026-06-19');
+  // Unknown historical revision dates omitted rather than mass-bumped.
 
   const mainEntries: MetadataRoute.Sitemap = staticPages.map((page) => ({
     url: `${siteUrl}${page}`,
-    lastModified: today,
+    ...(['/about','/contact','/get-quote'].includes(page) ? {lastModified: catalogueRevision} : {}),
     changeFrequency: page === '' ? 'weekly' as const : 'monthly' as const,
     priority: page === '' ? 1.0 : 0.8,
   }));
@@ -75,8 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const materialsEntries: MetadataRoute.Sitemap = materialsServices.flatMap(s =>
     allMaterialsLocations.map(l => ({
       url: `${siteUrl}/${s.slug}-${l.slug}`,
-      lastModified: today,
-      changeFrequency: 'monthly' as const,
+        changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))
   );
@@ -85,8 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const tzConstructionEntries: MetadataRoute.Sitemap = constructionServices.flatMap(s =>
     tanzaniaRegions.map(r => ({
       url: `${siteUrl}/${s.slug}-${r.slug}`,
-      lastModified: today,
-      changeFrequency: 'monthly' as const,
+        changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))
   );
@@ -95,8 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const africaConstructionEntries: MetadataRoute.Sitemap = constructionServices.flatMap(s =>
     africaCountries.filter(c => c.slug !== 'tanzania').map(c => ({
       url: `${siteUrl}/${s.slug}-${c.slug}`,
-      lastModified: today,
-      changeFrequency: 'monthly' as const,
+        changeFrequency: 'monthly' as const,
       priority: 0.7,
     }))
   );
@@ -104,18 +100,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Granular area pages
   const areaEntries: MetadataRoute.Sitemap = [];
   for (const area of areas) {
-    areaEntries.push({ url: `${siteUrl}/ready-mix-concrete-${area.slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7 });
-    areaEntries.push({ url: `${siteUrl}/concrete-supplier-${area.slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.6 });
-    areaEntries.push({ url: `${siteUrl}/concrete-pump-${area.slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.6 });
+    // Ready-mix ward-only paths redirect to the city page. Existing valid
+    // ready-mix location routes are included by materialsEntries.
+    areaEntries.push({ url: `${siteUrl}/concrete-supplier-${area.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 });
+    areaEntries.push({ url: `${siteUrl}/concrete-pump-${area.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 });
   }
 
   const gradeEntries: MetadataRoute.Sitemap = concreteGrades.map((g) => ({
     url: `${siteUrl}/c${g.grade.toLowerCase()}-concrete-dar-es-salaam`,
-    lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7,
+    changeFrequency: 'monthly' as const, priority: 0.7,
   }));
 
   const projectTypeEntries: MetadataRoute.Sitemap = projectTypes.map((slug) => ({
-    url: `${siteUrl}/${slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7,
+    url: `${siteUrl}/${slug}`, changeFrequency: 'monthly' as const, priority: 0.7,
   }));
 
   const overviewEntries: MetadataRoute.Sitemap = [
@@ -126,49 +123,68 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'construction-company-east-africa', 'commercial-construction-east-africa',
     'infrastructure-projects-east-africa',
   ].map(slug => ({
-    url: `${siteUrl}/${slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7,
+    url: `${siteUrl}/${slug}`, changeFrequency: 'monthly' as const, priority: 0.7,
   }));
 
   const swahiliSlugs = generateSwahiliSlugs();
   const swahiliEntries: MetadataRoute.Sitemap = swahiliSlugs.map((slug) => ({
-    url: `${siteUrl}/sw/${slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7,
+    url: `${siteUrl}/sw/${slug}`, changeFrequency: 'monthly' as const, priority: 0.7,
   }));
 
   const governmentEntries: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/government`, lastModified: today, changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${siteUrl}/government/official-resources`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7 },
-    ...govPages.map(p => ({ url: `${siteUrl}/government/${p.slug}` as string, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...checklists.map(c => ({ url: `${siteUrl}/government/checklist-${c.slug}` as string, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    { url: `${siteUrl}/government`, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${siteUrl}/government/official-resources`, changeFrequency: 'monthly' as const, priority: 0.7 },
+    ...govPages.map(p => ({ url: `${siteUrl}/government/${p.slug}` as string, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...checklists.map(c => ({ url: `${siteUrl}/government/checklist-${c.slug}` as string, changeFrequency: 'monthly' as const, priority: 0.6 })),
   ];
 
   // === Segmented sitemap entries (consolidated) ===
 
   const productEntries: MetadataRoute.Sitemap = productPages.map(slug => ({
-    url: `${siteUrl}/${slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.8,
+    url: `${siteUrl}/${slug}`, changeFrequency: 'monthly' as const, priority: 0.8,
   }));
 
   const locationEntries: MetadataRoute.Sitemap = locationPages.map(slug => ({
-    url: `${siteUrl}/${slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7,
+    url: `${siteUrl}/${slug}`, changeFrequency: 'monthly' as const, priority: 0.7,
   }));
 
   const directoryEntries: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/directory`, lastModified: today, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${siteUrl}/directory`, changeFrequency: 'weekly' as const, priority: 0.8 },
   ];
 
   const learnEntries: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/learn`, lastModified: today, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${siteUrl}/learn`, changeFrequency: 'weekly' as const, priority: 0.8 },
     ...allArticles.map(a => ({
-      url: `${siteUrl}/learn/${a.slug}`, lastModified: today, changeFrequency: 'monthly' as const, priority: 0.7,
+      url: `${siteUrl}/learn/${a.slug}`, changeFrequency: 'monthly' as const, priority: 0.7,
     })),
   ];
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     ...mainEntries,
-    ...[catalogueUrl, ...catalogue.map(p=>`${catalogueUrl}/${p.slug}`)].map(url=>({url, changeFrequency: 'monthly' as const, priority: 0.8})),
+    ...[catalogueUrl, ...catalogue.map(p=>`${catalogueUrl}/${p.slug}`), `${siteUrl}/sw/vifaa-vya-ujenzi`].map(url=>({url, lastModified: catalogueRevision, changeFrequency: 'monthly' as const, priority: 0.8})),
     ...areaEntries, ...gradeEntries, ...projectTypeEntries, ...overviewEntries,
     ...materialsEntries, ...tzConstructionEntries, ...africaConstructionEntries,
     ...swahiliEntries, ...governmentEntries,
     ...productEntries, ...locationEntries, ...directoryEntries,
     ...learnEntries,
   ];
+  const unique = new Map(entries.map(entry => [entry.url, entry]));
+  const knownSw = new Set(swahiliSlugs);
+  for (const [url, entry] of unique) {
+    const slug = url.slice(siteUrl.length + 1);
+    if (slug === 'products' || slug === 'sw/vifaa-vya-ujenzi') {
+      entry.alternates = { languages: { en: catalogueUrl, sw: siteUrl + '/sw/vifaa-vya-ujenzi', 'x-default': catalogueUrl } };
+    } else if (slug.startsWith('sw/')) {
+      const parsed = parseSwahiliSlug(slug.slice(3));
+      const enSlug = parsed?.serviceType === 'special' ? parsed.enServiceSlug :
+        parsed?.serviceType === 'east-africa' && parsed.enServiceSlug === 'infrastructure-construction' ? 'infrastructure-projects-east-africa' :
+        parsed ? parsed.enServiceSlug + '-' + parsed.enLocationSlug : '';
+      const en = siteUrl + '/' + enSlug;
+      if (unique.has(en)) entry.alternates = { languages: { en, sw: url, 'x-default': en } };
+    } else {
+      const sw = getSwahiliSlug(slug);
+      if (sw && knownSw.has(sw)) entry.alternates = { languages: { en: url, sw: siteUrl + '/sw/' + sw, 'x-default': url } };
+    }
+  }
+  return [...unique.values()];
 }

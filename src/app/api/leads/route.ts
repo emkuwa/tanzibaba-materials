@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     leads.push(lead);
     writeLeads(leads);
 
-    console.log('[Lead Captured]', JSON.stringify(lead, null, 2));
+    // Do not log contact details or free-text project information.
 
     return NextResponse.json({ success: true, id: lead.id });
   } catch {
@@ -46,11 +46,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
+// Lead records contain private contact information. No public read endpoint.
 export async function GET() {
-  try {
-    const leads = readLeads();
-    return NextResponse.json({ leads, count: leads.length });
-  } catch {
-    return NextResponse.json({ leads: [], count: 0 });
-  }
+  return NextResponse.json({ error: 'Method not allowed' }, { status: 405, headers: { Allow: 'POST' } });
 }

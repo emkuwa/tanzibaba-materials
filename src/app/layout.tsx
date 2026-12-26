@@ -65,7 +65,7 @@ const jsonLd = {
       telephone: '+255716002790',
       email: 'info@tanzibaba.co.tz',
       parentOrganization: { '@id': `${siteUrl}/#organization` },
-      areaServed: 'Dar es Salaam, Tanzania',
+      areaServed: ['Dar es Salaam', 'Dodoma', 'Zanzibar', 'Coast Region', 'Tanzania'],
       image: `${siteUrl}/images/new/mobile-hero.webp`,
       address: {
         '@type': 'PostalAddress',
@@ -86,7 +86,8 @@ const jsonLd = {
         { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '15:00' },
       ],
       sameAs: [
-        `https://wa.me/255716002790`,
+        'https://wa.me/255716002790',
+        'https://www.instagram.com/zanzibabacoltd',
       ],
     },
     {
@@ -95,6 +96,11 @@ const jsonLd = {
       name: 'Tanzibaba',
       url: siteUrl,
       logo: `${siteUrl}/images/logo/tanzibaba.svg`,
+      sameAs: [
+        'https://www.instagram.com/zanzibabacoltd',
+        'https://materials.zanzibaba.com',
+        'https://projects.zanzibaba.com',
+      ],
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+255716002790',
@@ -172,17 +178,15 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#22c55e" />
-        <Script id="gtm-base" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];`}
-        </Script>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+          strategy="afterInteractive"
+        />
         <Script id="gtag-init" strategy="afterInteractive">
           {`
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtag/js?id=${gaId}'+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','${gaId}');
-            window.gtag = function(){ window.dataLayer.push(arguments); }
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            window.gtag = gtag;
             gtag('js', new Date());
             gtag('config', '${gaId}');
           `}

@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isRateLimited } from '@/lib/server/rate-limit';
+
 export async function GET(req: NextRequest) {
+  if (isRateLimited('concrete-locations', req, 30, 60_000)) {
+    return NextResponse.json({ error: 'Maombi ni mengi kwa sasa. Subiri dakika moja.' }, { status: 429 });
+  }
   const q = req.nextUrl.searchParams.get('q')?.trim() || '';
   if (q.length < 2 || q.length > 120) return NextResponse.json({ error: 'Andika jina la eneo (herufi 2–120).' }, { status: 400 });
   try {

@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { grades, plants, sellingPrice } from '@/lib/server/concrete-pricing';
+import { isRateLimited } from '@/lib/server/rate-limit';
+
 export async function POST(req: NextRequest) {
+  if (isRateLimited('concrete-price', req, 30, 60_000)) {
+    return NextResponse.json({ error: 'Maombi ni mengi kwa sasa. Subiri dakika moja au tuma ujumbe WhatsApp.' }, { status: 429 });
+  }
   try {
     const body = await req.json();
     const { grade, quantity, plant: requested, distanceKm, lat, lon } = body;

@@ -128,7 +128,7 @@ function NavItem({ item, mobile, onNav }: NavItemProps) {
             {dropdownOpen && (
               <div className="pl-6 pb-2">
                 {item.children.map(child => (
-                  <Link key={child.href} href={child.href} onClick={onNav} className="block text-sm text-gray-600 py-2 hover:text-brand-600">{child.label}</Link>
+                  <Link key={`${child.href}-${child.label}`} href={child.href} onClick={onNav} className="block text-sm text-gray-600 py-2 hover:text-brand-600">{child.label}</Link>
                 ))}
               </div>
             )}
@@ -154,7 +154,7 @@ function NavItem({ item, mobile, onNav }: NavItemProps) {
       {dropdownOpen && item.children && (
         <div className="absolute top-full left-0 bg-white shadow-xl border border-gray-100 rounded-xl py-2 min-w-[220px] z-50 animate-in fade-in slide-in-from-top-2 duration-200">
           {item.children.map(child => (
-            <Link key={child.href} href={child.href} className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-600 hover:bg-brand-50 transition-colors">{child.label}</Link>
+            <Link key={`${child.href}-${child.label}`} href={child.href} className="block px-4 py-2.5 text-sm text-gray-600 hover:text-brand-600 hover:bg-brand-50 transition-colors">{child.label}</Link>
           ))}
         </div>
       )}

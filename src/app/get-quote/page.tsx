@@ -270,14 +270,89 @@ export default function GetQuotePage() {
           gravelUnit: r.unit,
         }));
       }
-      const res = await api.quotes.request(body);
-      setQuote(res);
-      if (accept && res.quote?.id) {
-        await api.quotes.accept(res.quote.id);
-        const updated = await api.quotes.getById(res.quote.id);
-        setQuote({ ...res, quote: updated });
+      const quantitySummary = isConcrete
+        ? `${qty} m³ (${hasNotSure ? 'Not Sure' : selectedGrades.join(', ')})`
+        : isGravel
+          ? gravelRequirements.map(r => `${r.size}: ${r.qty} ${r.unit}`).join('; ')
+          : productQtyCustom || productQtyValue || productQtyMode || 'To be confirmed';
+
+      const buildWhatsAppQuoteUrl = (refCode: string) => {
+        const lines = [
+          'Hi Tanzibaba!',
+          '',
+          `Quote Request (${refCode}):`,
+          `Name: ${name || 'Not specified'}`,
+          `WhatsApp: ${whatsapp || 'Not specified'}`,
+          `Product: ${categoryLabel}`,
+          selectedSpec ? `Specification: ${selectedSpec}` : '',
+          `Quantity: ${quantitySummary}`,
+          district ? `Location: ${district}` : '',
+          projectType ? `Project Type: ${projectType}` : '',
+          isConcrete && projectStage ? `Stage: ${projectStage}` : '',
+          isConcrete && pump ? `Concrete Pump: ${pump}` : '',
+          effectiveDate ? `Target Delivery: ${effectiveDate}` : '',
+          specialRequirements ? `Notes: ${specialRequirements}` : '',
+        ].filter(Boolean);
+        return `https://wa.me/255716002790?text=${encodeURIComponent(lines.join('\n'))}`;
+      };
+
+      const hasExternalApi = Boolean(process.env.NEXT_PUBLIC_API_URL);
+      if (hasExternalApi) {
+        try {
+          const res = await api.quotes.request(body);
+          const ref = res.quote?.quoteNumber || `TZB-${Date.now().toString(36).toUpperCase()}`;
+          if (accept && res.quote?.id) {
+            await api.quotes.accept(res.quote.id);
+            const updated = await api.quotes.getById(res.quote.id);
+            setQuote({ ...res, quote: updated, whatsappUrl: buildWhatsAppQuoteUrl(ref) });
+          } else {
+            setQuote({ ...res, whatsappUrl: buildWhatsAppQuoteUrl(ref) });
+          }
+          setSubmitted(true);
+          return;
+        } catch {
+          // Fall through to resilient /api/leads + WhatsApp desk below
+        }
       }
+
+      const leadRes = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone: whatsapp,
+          whatsapp,
+          product: selectedSpec ? `${categoryLabel} (${selectedSpec})` : categoryLabel,
+          location: district,
+          quantity: quantitySummary,
+          description: [
+            projectType ? `Project: ${projectType}` : '',
+            isConcrete && pump ? `Pump: ${pump}` : '',
+            effectiveDate ? `Delivery: ${effectiveDate}` : '',
+            specialRequirements,
+          ].filter(Boolean).join(' | '),
+          source: 'get_quote_wizard',
+        }),
+      }).then((r) => r.json()).catch(() => null);
+
+      const fallbackRef = leadRes?.id || `TZB-${Date.now().toString(36).toUpperCase()}`;
+      const waUrl = buildWhatsAppQuoteUrl(fallbackRef);
+      setQuote({
+        quote: {
+          quoteNumber: fallbackRef,
+          productCategory,
+          items: isGravel ? body.gravelItems : undefined,
+        },
+        pricing: pricing ? {
+          materialCost: pricing.materialCost,
+          transportCost: pricing.transportCost,
+          pumpCost: pricing.pumpCost,
+          totalPrice: pricing.grandTotal,
+        } : undefined,
+        whatsappUrl: waUrl,
+      });
       setSubmitted(true);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     } catch (err: any) {
       setError(err.message || 'Request failed');
     } finally {
@@ -365,6 +440,16 @@ export default function GetQuotePage() {
               {quoteCategory !== 'gravel-aggregates' && <span className="inline-flex items-center gap-1 bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-medium border border-green-200"><CheckCircle className="w-3 h-3" /> Quality Materials</span>}
             </div>
 
+            {quote.whatsappUrl && (
+              <a
+                href={quote.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors mb-2"
+              >
+                <MessageCircle className="w-4 h-4" /> Send Quote via WhatsApp
+              </a>
+            )}
             {quote.quote?.id && (
               <Link href={`/quote/${quote.quote.id}`} className="btn-primary w-full block text-center mb-2">
                 View Full Details

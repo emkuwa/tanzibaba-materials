@@ -16,11 +16,14 @@
 
 import { useEffect } from 'react';
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
+const RAW_GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID || '').trim();
+const GTM_ID = /^GTM-[A-Z0-9]{4,16}$/i.test(RAW_GTM_ID) && RAW_GTM_ID !== 'GTM-XXXXXXX'
+  ? RAW_GTM_ID
+  : '';
 
 export function GTMProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    if (!GTM_ID || GTM_ID === 'GTM-XXXXXXX') return;
+    if (!GTM_ID) return;
 
     // Initialize dataLayer
     window.dataLayer = window.dataLayer || [];

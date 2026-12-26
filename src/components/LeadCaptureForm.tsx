@@ -61,8 +61,8 @@ export default function LeadCaptureForm({ product = '', location = '', quantity 
     parts.push(`Phone: ${form.phone}`);
     if (form.whatsapp) parts.push(`WhatsApp: ${form.whatsapp}`);
 
-    const msg = parts.join('%0A');
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    const msg = encodeURIComponent(parts.join('\n'));
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 

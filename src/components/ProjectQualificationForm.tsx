@@ -37,8 +37,34 @@ export default function ProjectQualificationForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hi Tanzibaba!%0A%0AI need a price estimate:%0A%0AProject Type: ${form.projectType || 'Not specified'}%0AProduct: ${form.product || 'Not specified'}%0ALocation: ${form.location || 'Not specified'}%0AQuantity: ${form.quantity || 'Not specified'}%0APhone: ${form.phone || 'Not specified'}%0AWhatsApp: ${form.whatsapp || 'Not specified'}`;
-    window.open(`https://wa.me/255716002790?text=${msg}`, '_blank');
+    fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phone: form.phone,
+        whatsapp: form.whatsapp || form.phone,
+        product: form.product,
+        location: form.location,
+        quantity: form.quantity,
+        description: `Project Type: ${form.projectType || 'Not specified'}`,
+        source: 'project_qualification_form',
+      }),
+    }).catch(() => {});
+
+    const lines = [
+      'Hi Tanzibaba!',
+      '',
+      'I need a price estimate:',
+      '',
+      `Project Type: ${form.projectType || 'Not specified'}`,
+      `Product: ${form.product || 'Not specified'}`,
+      `Location: ${form.location || 'Not specified'}`,
+      `Quantity: ${form.quantity || 'Not specified'}`,
+      `Phone: ${form.phone || 'Not specified'}`,
+      `WhatsApp: ${form.whatsapp || 'Not specified'}`,
+    ];
+    const msg = encodeURIComponent(lines.join('\n'));
+    window.open(`https://wa.me/255716002790?text=${msg}`, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 

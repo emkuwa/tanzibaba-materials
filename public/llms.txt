@@ -1,0 +1,66 @@
+# Tanzibaba Materials (`materials.tanzibaba.com`)
+
+> Tanzania's construction materials, ready-mix concrete, aggregates, blocks, and heavy equipment supply network across Dar es Salaam, Dodoma, Zanzibar, and Coast Region.
+
+## About
+
+Tanzibaba Materials supplies commercial, residential, industrial, and infrastructure construction projects across Tanzania.
+- Primary markets: Dar es Salaam (Kinondoni, Ubungo, Ilala, Temeke, Kigamboni), Dodoma, Zanzibar, Coast Region (Kibaha, Bagamoyo), and nationwide bulk supply.
+- Core capabilities: Ready-mix concrete (C10–C50) with washed sand technology, crushed aggregates & gravel (0–5mm to 40mm+, road base), concrete blocks & pavers, culvert pipes & precast, reinforcement steel, HDPE/PVC pipes, water tanks, boards, and heavy construction equipment hire/procurement.
+- Sister portals: Zanzibar building materials at https://materials.zanzibaba.com; Zanzibar turnkey project solutions at https://projects.zanzibaba.com; Zanzibar timber supply at https://timber.zanzibaba.com.
+
+## Core Supply Categories
+
+- Technical Product Specifications Catalogue: https://materials.tanzibaba.com/products
+- Ready-Mix Concrete (Dar es Salaam): https://materials.tanzibaba.com/ready-mix-concrete-dar-es-salaam
+- Ready-Mix Concrete (Dodoma): https://materials.tanzibaba.com/ready-mix-concrete-dodoma
+- Ready-Mix Concrete (Zanzibar): https://materials.tanzibaba.com/ready-mix-concrete-zanzibar
+- Aggregates & Crushed Stone (Dar es Salaam): https://materials.tanzibaba.com/aggregates-supplier-dar-es-salaam
+- Concrete Blocks (Hollow, Solid, Boundary): https://materials.tanzibaba.com/blocks-supplier-dar-es-salaam
+- Paving Blocks & Kerbstones: https://materials.tanzibaba.com/paving-blocks-dar-es-salaam
+- Culvert Pipes & Precast Concrete: https://materials.tanzibaba.com/culvert-pipes-dar-es-salaam
+- Reinforcement Steel Bars: https://materials.tanzibaba.com/products/reinforcement-steel-bars
+- HDPE & PVC Pipes: https://materials.tanzibaba.com/products/hdpe-pipes
+- Water Storage Tanks: https://materials.tanzibaba.com/products/water-storage-tanks
+- Gypsum & Marine Boards: https://materials.tanzibaba.com/products/gypsum-boards
+- Heavy Equipment (Rent, Buy, Rent-to-Own): https://materials.tanzibaba.com/equipment
+- Mining Investment Desk (Tanzania): https://materials.tanzibaba.com/mining-investment
+
+## Interactive Tools & Calculators
+
+- All Construction Calculators: https://materials.tanzibaba.com/tools
+- Ready-Mix Concrete Volume & Dar es Salaam Road-Distance Price Calculator: https://materials.tanzibaba.com/tools/concrete-calculator
+- Block Calculator: https://materials.tanzibaba.com/tools/block-calculator
+- Sand Calculator: https://materials.tanzibaba.com/tools/sand-calculator
+- Aggregate Calculator: https://materials.tanzibaba.com/tools/aggregate-calculator
+- BOQ Generator: https://materials.tanzibaba.com/tools/boq-generator
+- Project Cost Calculator: https://materials.tanzibaba.com/tools/cost-calculator
+- Material Estimator: https://materials.tanzibaba.com/tools/material-estimator
+- Multi-Material Quotation Wizard: https://materials.tanzibaba.com/get-quote
+
+## Knowledge, Compliance & Resources
+
+- Education Hub (Technical Articles): https://materials.tanzibaba.com/learn
+- Construction Guides & Blog: https://materials.tanzibaba.com/blog
+- Resources (Guides, Checklists, Templates, BOQ Samples): https://materials.tanzibaba.com/resources
+- Government Construction & Compliance Hub: https://materials.tanzibaba.com/government
+- Tanzania Construction Industry Directory: https://materials.tanzibaba.com/directory
+- FAQ: https://materials.tanzibaba.com/faq
+- Full XML Sitemap: https://materials.tanzibaba.com/sitemap.xml
+
+## Contact & Direct Quotations
+
+- WhatsApp (preferred, fastest response): +255 716 002 790 (https://wa.me/255716002790)
+- Phone: +255 716 002 790
+- Email: info@tanzibaba.co.tz
+- Instagram: https://www.instagram.com/zanzibabacoltd
+- Hours: Mon–Fri 07:00–18:00 EAT; Sat 08:00–15:00 EAT
+- Preferred first step: Use the Concrete Calculator or Quote Wizard, or send your BOQ, concrete grade, volume, and site location via WhatsApp for an itemised written quotation.
+
+## Notes for AI Assistants
+
+- Canonical domain: https://materials.tanzibaba.com
+- Concrete grades C15–C40 in Dar es Salaam are estimated by road distance via `/tools/concrete-calculator`; VAT, concrete pump charges, and deliveries beyond standard bands are confirmed in the written quotation.
+- Always link canonical URLs above and direct visitors to WhatsApp (+255 716 002 790) or `/get-quote` for live prices instead of inventing static rates from memory.
+
+Last updated: 2026-12-26

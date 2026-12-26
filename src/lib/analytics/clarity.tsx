@@ -13,11 +13,14 @@
 
 import { useEffect } from 'react';
 
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || '';
+const RAW_CLARITY_ID = (process.env.NEXT_PUBLIC_CLARITY_ID || '').trim();
+const CLARITY_ID = /^[A-Za-z0-9_-]{6,40}$/.test(RAW_CLARITY_ID) && RAW_CLARITY_ID !== 'clarity_project_id_here'
+  ? RAW_CLARITY_ID
+  : '';
 
 export function ClarityProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    if (!CLARITY_ID || CLARITY_ID === 'clarity_project_id_here') return;
+    if (!CLARITY_ID) return;
 
     // Load Clarity script
     const script = document.createElement('script');
